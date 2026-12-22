@@ -59,6 +59,12 @@
       background: var(--border);
       min-height: 0;
     }
+    main.four-pane {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    main.four-pane .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .pane {
       position: relative;
       display: flex;
@@ -66,6 +72,7 @@
       background: var(--bg);
       min-height: 0;
     }
+    .pane.hidden { display: none; }
     .pane-head {
       padding: 8px 12px;
       background: var(--panel);
@@ -81,6 +88,7 @@
     .dot.v1 { background: var(--v1); }
     .dot.v2 { background: var(--v2); }
     .dot.v3 { background: var(--v3); }
+    .dot.v4 { background: var(--accent); }
     .badge {
       padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
       border: 1px solid var(--border); color: var(--muted); flex-shrink: 0;
@@ -178,12 +186,14 @@
       <input id="v2File" type="file" accept=".stl" />
       <label class="btn" for="v3File">V3 STL</label>
       <input id="v3File" type="file" accept=".stl" />
+      <label class="btn" id="v4FileLabel" for="v4File" style="display:none">V4 STL</label>
+      <input id="v4File" type="file" accept=".stl" />
       <a class="btn" href="https://github.com/Alvinagustus/cad-sentry-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
   <div id="reportBanner" class="report-banner" role="status"></div>
 
-  <main>
+  <main id="mainGrid">
     <section class="pane">
       <div class="pane-head">
         <div class="pane-title"><span class="dot v1"></span>v1-baseline (Unverified)</div>
@@ -229,6 +239,24 @@
         <div class="empty-msg" id="v3Empty">Loading artifacts/v3 STL…</div>
       </div>
       <div class="metrics" id="v3Metrics">
+        <div class="metric"><div class="k">Watertight / Bodies</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Sorted BBox (mm)</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Volume / Errs</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Tokens / USD</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Duration / Cache</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Sentry Trace</div><div class="v">—</div></div>
+      </div>
+    </section>
+
+    <section class="pane hidden" id="v4Pane">
+      <div class="pane-head">
+        <div class="pane-title"><span class="dot v4"></span>v4-optimized (KV + BBox + Guard)</div>
+        <span class="badge" id="v4Badge">No report</span>
+      </div>
+      <div class="viewport" id="v4Viewport">
+        <div class="empty-msg" id="v4Empty">Loading artifacts/v4 STL…</div>
+      </div>
+      <div class="metrics" id="v4Metrics">
         <div class="metric"><div class="k">Watertight / Bodies</div><div class="v">—</div></div>
         <div class="metric"><div class="k">Sorted BBox (mm)</div><div class="v">—</div></div>
         <div class="metric"><div class="k">Volume / Errs</div><div class="v">—</div></div>
@@ -420,9 +448,22 @@
       }
     }
 
+    function enableV4Pane() {
+      if (MODES.includes("v4")) return;
+      document.getElementById("mainGrid").classList.add("four-pane");
+      document.getElementById("v4Pane").classList.remove("hidden");
+      document.getElementById("v4FileLabel").style.display = "";
+      panes.v4 = createPane("v4", 0x58a6ff);
+      MODES.push("v4");
+      bindSync(panes.v4);
+      setupFileDrop("v4", "v4File");
+      const tag = document.querySelector(".brand span.tag");
+      if (tag) tag.textContent = "V1 Baseline → V2 Masked → V3 Unmasked → V4 Optimized";
+    }
+
     async function loadReports() {
       const failedModes = [];
-      for (const mode of MODES) {
+      for (const mode of ["v1", "v2", "v3"]) {
         try {
           const res = await fetch(`../artifacts/${mode}/eval_report.json`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -431,6 +472,16 @@
           state.reports[mode] = null;
           failedModes.push(mode.toUpperCase());
         }
+      }
+      // Optional V4 pane: only enabled when artifacts/v4/eval_report.json is present.
+      try {
+        const resV4 = await fetch("../artifacts/v4/eval_report.json");
+        if (resV4.ok) {
+          state.reports.v4 = await resV4.json();
+          enableV4Pane();
+        }
+      } catch {
+        state.reports.v4 = null;
       }
       const banner = document.getElementById("reportBanner");
       if (failedModes.length > 0) {

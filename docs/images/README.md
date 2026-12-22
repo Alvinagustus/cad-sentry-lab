@@ -1,11 +1,14 @@
-# Sentry & 3D Viewer Evidence Capture Checklist
+# Sentry & 3D Viewer Evidence Screenshots
 
-Drop the captured screenshots/GIF into this directory using the exact filenames below so `README.md` renders them automatically:
+All committed screenshots in this directory were captured directly from Sentry Cloud and the live GitHub Pages Three.js STL viewer (`https://alvinagustus.github.io/cad-sentry-lab/`):
 
-| Filename | Where to Capture | What to Highlight |
+| Filename | Source View | What It Proves |
 | :--- | :--- | :--- |
-| `sentry-models-cost.png` | Sentry → **Dashboards → AI Agents → Models** (`deepseek-ai/DeepSeek-V4.1-Flash-1017-fast`) | Real USD spend from `before_send_span` (`$0.7859` V1 → `$0.1375` V3) and `cache_read.input_tokens` jumping from `0%` to `74.59%`. |
-| `sentry-v2-vs-v3-error.png` | Sentry → **Dashboards → AI Agents → Tools / MCP Insights** | V2's `33` masked `"Error executing tool compile_scad"` failures vs. V3's `11` unmasked `ToolError` CSG diagnostics. |
-| `sentry-distributed-waterfall.png` | Sentry → **Trace Detail** (`171c353148ef4188b0bfb872b53848e4`, V3 `t5_din_rail_clip`) | Single connected waterfall: `gen_ai.invoke_agent` → `gen_ai.chat` → `http.client` → `mcp.server` → `subprocess.openscad` → `cad.verify`. |
-| `sentry-conversations.png` | Sentry → **AI Agents → Conversations** (`v3-t5_din_rail_clip-20261222T035125Z-de60bb`) | Two-turn conversation replay showing the model reading an unmasked `ToolError` and self-repairing to `0.00 mm` error. |
-| `viewer-3pane-comparison.gif` | Live 3D Viewer (`https://alvinagustus.github.io/cad-sentry-lab/`) | Short recording orbiting `t5_din_rail_clip` or `t3_cable_comb` (V2 failure vs V3 recovery) and `t1_l_bracket` (V3 missing faceplate). |
+| `sentry-overview.png` | Sentry → **Dashboards → AI Agents → Overview** | Multi-release runs (`v1-baseline`, `v2-fixed`, `v3-unmasked`), token/cost drop, and trace summary table. |
+| `sentry-models-cost.png` | Sentry → **Dashboards → AI Agents → Models** | Real USD spend from `before_send_span` (`$1.35` cumulative across runs) and `519,040` cached input tokens. |
+| `sentry-v2-vs-v3-error.png` | Sentry → **Dashboards → AI Agents → Tools** | `compile_scad` error spike dropping sharply from V2 (`33` masked errors) to V3 (`11` unmasked errors). |
+| `sentry-distributed-waterfall.png` | Sentry → **Trace Detail** (`171c353148ef4188b0bfb872b53848e4`) | Full connected distributed waterfall: `gen_ai.invoke_agent` → `gen_ai.chat` → `http.client` → `http.server` → `mcp.server` → `subprocess.openscad` → `cad.verify`. |
+| `sentry-conversations-v2-masked.png` | Sentry → **AI Agents → Conversations** (`v2-t5_din_rail_clip-...`) | V2 `45 B` masked `"Error executing tool compile_scad"` causing 16 blind retries. |
+| `sentry-conversations.png` | Sentry → **AI Agents → Conversations** (`v3-t5_din_rail_clip-...`) | V3 `362 B` unmasked `ToolError` CSG diagnostic enabling the model to self-repair to `0.00 mm` error. |
+| `viewer-3d-t5-din-rail-clip.png` | Live 3D Viewer (`t5_din_rail_clip`) | Visual proof of V2 broken 3-body red mesh vs V3 solid watertight green mesh (`14.0×42.0×48.0 mm`). |
+| `viewer-3d-t3-cable-comb.png` | Live 3D Viewer (`t3_cable_comb`) | Visual proof of V2 missing STL (16 masked errors) vs V3 recovered watertight mesh (`20.0×28.0×80.0 mm`). |

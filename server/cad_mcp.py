@@ -25,13 +25,16 @@ from sentry_sdk.integrations.mcp import MCPIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
 
 AGENT_MODE = os.getenv("AGENT_MODE", "v1").strip().lower()
-if AGENT_MODE not in {"v1", "v2", "v3"}:
-    raise ValueError(f"Unsupported AGENT_MODE={AGENT_MODE!r}; expected 'v1', 'v2', or 'v3'.")
+if AGENT_MODE not in {"v1", "v2", "v3", "v4"}:
+    raise ValueError(
+        f"Unsupported AGENT_MODE={AGENT_MODE!r}; expected 'v1', 'v2', 'v3', or 'v4'."
+    )
 
 _DEFAULT_RELEASES = {
     "v1": "cad-agent@v1-baseline",
     "v2": "cad-agent@v2-fixed",
     "v3": "cad-agent@v3-unmasked",
+    "v4": "cad-agent@v4-optimized",
 }
 DEFAULT_RELEASE = _DEFAULT_RELEASES[AGENT_MODE]
 SENTRY_RELEASE = os.getenv("SENTRY_RELEASE", DEFAULT_RELEASE).strip()
@@ -43,6 +46,7 @@ RLIMIT_AS_BYTES = 3 * 1024**3  # 3 GiB virtual memory cap per OpenSCAD subproces
 V1_TIMEOUT_S = 60
 V2_TIMEOUT_S = 15
 V2_MAX_FN = 64
+BBOX_TOLERANCE_MM = 1.5
 
 # CRITICAL: initialize Sentry SDK 3.x BEFORE instantiating MCPServer
 sentry_sdk.init(
@@ -62,7 +66,9 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from eval.verify_stl import analyze_stl
 
-_OPENSCAD_LOCK = asyncio.Lock()
+# v4 allows 2 concurrent OpenSCAD subprocesses (2 x 3 GiB RLIMIT_AS ceiling); v1-v3 stay serialized.
+_OPENSCAD_MAX_CONCURRENCY = 2 if AGENT_MODE == "v4" else 1
+_OPENSCAD_SEMAPHORE = asyncio.Semaphore(_OPENSCAD_MAX_CONCURRENCY)
 
 _SERVER_INSTRUCTIONS = (
     "Parametric OpenSCAD 2021.01 CAD compilation and trimesh geometry verification server. "
@@ -182,11 +188,18 @@ def _display_path(path: Path) -> str:
         return str(path)
 
 
-def _raise_tool_error(message: str, child_span: Any | None = None, cause: Exception | None = None) -> None:
-    """Raise unmasked ToolError in v3 (with Sentry mcp.server span marked error) or ValueError in v2."""
+def _raise_tool_error(
+    message: str,
+    child_span: Any | None = None,
+    cause: Exception | None = None,
+    *,
+    mode: str | None = None,
+) -> None:
+    """Raise unmasked ToolError in v3/v4 (marking Sentry mcp.server span error) or ValueError in v2."""
+    active_mode = (mode or AGENT_MODE).strip().lower()
     if child_span is not None:
         child_span.status = "error"
-    if AGENT_MODE == "v3":
+    if active_mode in {"v3", "v4"}:
         parent_span = sentry_sdk.get_current_span()
         if parent_span is not None:
             parent_span.status = "error"
@@ -200,8 +213,51 @@ def _raise_tool_error(message: str, child_span: Any | None = None, cause: Except
     raise ValueError(message)
 
 
-async def _verify_compiled_stl(safe_part_id: str, stl_path: Path) -> dict[str, Any]:
-    """Run inline trimesh verification for v2/v3 and raise diagnostics on invalid geometry."""
+def validate_expected_bbox(
+    safe_part_id: str,
+    metrics: dict[str, Any],
+    expected_bbox_mm: list[float] | None,
+    *,
+    span: Any | None = None,
+    tolerance_mm: float = BBOX_TOLERANCE_MM,
+    mode: str | None = None,
+) -> float | None:
+    """Validate sorted bounding box against expected_bbox_mm (v4 semantic assertion)."""
+    if expected_bbox_mm is None or len(expected_bbox_mm) != 3:
+        return None
+    try:
+        vals = [float(x) for x in expected_bbox_mm]
+    except (TypeError, ValueError):
+        return None
+    if any(v <= 0 for v in vals):
+        return None
+
+    target_sorted = sorted(round(v, 3) for v in vals)
+    actual_sorted = [round(float(x), 3) for x in metrics.get("sorted_bbox_mm", [0.0, 0.0, 0.0])]
+    max_drift_mm = round(max(abs(a - b) for a, b in zip(actual_sorted, target_sorted)), 3)
+
+    if span is not None:
+        span.set_attribute("cad.expected_bbox_mm", str(target_sorted))
+        span.set_attribute("cad.bbox_drift_mm", max_drift_mm)
+
+    if max_drift_mm > tolerance_mm:
+        msg = (
+            f"Bounding-box verification failed for '{safe_part_id}': "
+            f"sorted_bbox_mm={actual_sorted} misses expected {target_sorted} by "
+            f"{max_drift_mm:.2f} mm (tolerance ±{tolerance_mm} mm) — "
+            "check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), "
+            "missing extrusion, or unrotated gussets/features."
+        )
+        _raise_tool_error(msg, child_span=span, mode=mode)
+    return max_drift_mm
+
+
+async def _verify_compiled_stl(
+    safe_part_id: str,
+    stl_path: Path,
+    expected_bbox_mm: list[float] | None = None,
+) -> dict[str, Any]:
+    """Run inline trimesh verification for v2/v3/v4 and raise diagnostics on invalid geometry."""
     with sentry_sdk.start_span(
         name="cad.verify",
         attributes={
@@ -229,17 +285,32 @@ async def _verify_compiled_stl(safe_part_id: str, stl_path: Path) -> dict[str, A
 
         if not valid:
             _raise_tool_error(_build_csg_diagnostics(safe_part_id, metrics), child_span=verify_span)
+
+        if AGENT_MODE == "v4":
+            validate_expected_bbox(
+                safe_part_id,
+                metrics,
+                expected_bbox_mm,
+                span=verify_span,
+                tolerance_mm=BBOX_TOLERANCE_MM,
+            )
+
         verify_span.status = "ok"
         return metrics
 
 
 @mcp.tool()
-async def compile_scad(part_id: str, scad_code: str) -> dict[str, Any]:
+async def compile_scad(
+    part_id: str,
+    scad_code: str,
+    expected_bbox_mm: list[float] | None = None,
+) -> dict[str, Any]:
     """Compile OpenSCAD 2021.01 code into an STL file in millimeters.
 
     Args:
         part_id: Short identifier for the part (alphanumeric, hyphens, underscores).
         scad_code: Complete OpenSCAD source code defining the 3D solid in millimeters.
+        expected_bbox_mm: Optional 3-element list of target outer dimensions [X, Y, Z] in mm (checked in v4).
     """
     safe_part_id = _sanitize_part_id(part_id)
     out_dir = ARTIFACTS_DIR / AGENT_MODE
@@ -255,7 +326,7 @@ async def compile_scad(part_id: str, scad_code: str) -> dict[str, Any]:
     code_to_write = scad_code
     timeout_s = V1_TIMEOUT_S
 
-    if AGENT_MODE in {"v2", "v3"}:
+    if AGENT_MODE in {"v2", "v3", "v4"}:
         code_to_write, fn_clamped, max_fn_seen = _clamp_fn(scad_code, max_fn=V2_MAX_FN)
         timeout_s = V2_TIMEOUT_S
 
@@ -275,7 +346,7 @@ async def compile_scad(part_id: str, scad_code: str) -> dict[str, Any]:
         compile_span.set_attribute("openscad.rlimit_as_bytes", RLIMIT_AS_BYTES)
 
         t0 = time.perf_counter()
-        async with _OPENSCAD_LOCK:
+        async with _OPENSCAD_SEMAPHORE:
             try:
                 proc = await asyncio.to_thread(_run_openscad_sync, scad_path, stl_path, timeout_s)
             except subprocess.TimeoutExpired as exc:
@@ -327,8 +398,8 @@ async def compile_scad(part_id: str, scad_code: str) -> dict[str, Any]:
             "openscad_stderr": (proc.stderr or "").strip()[:500],
         }
 
-    # V2 fixed / V3 unmasked: inline trimesh verification with actionable CSG diagnostics.
-    metrics = await _verify_compiled_stl(safe_part_id, stl_path)
+    # V2 fixed / V3 unmasked / V4 optimized: inline trimesh verification (+ bbox check in V4).
+    metrics = await _verify_compiled_stl(safe_part_id, stl_path, expected_bbox_mm=expected_bbox_mm)
     return {
         "status": "ok",
         "part_id": safe_part_id,

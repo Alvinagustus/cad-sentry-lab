@@ -73,13 +73,21 @@ _V2_TOOL_POLICY = """
 """.strip()
 
 
+_V4_BBOX_ADDENDUM = (
+    "\n- Whenever the user specifies target outer dimensions (X, Y, Z in mm), pass "
+    "`expected_bbox_mm: [X, Y, Z]` to `compile_scad` so bounding-box drift is checked inline."
+)
+
+
 def build_system_prompt(mode: str, turn_index: int = 1, step_index: int = 1) -> str:
     """Build system prompt for the requested mode.
 
     V1 intentionally injects dynamic metadata at index 0 (mirrors naive timestamps/counters
-    in agent prompts that bust implicit prefix caching). V2 keeps a 100% static prefix.
+    in agent prompts that bust implicit prefix caching). V2/V3/V4 keep a 100% static prefix.
     """
     normalized = mode.strip().lower()
+    if normalized == "v4":
+        return f"{STATIC_CAD_HANDBOOK}\n{_V2_TOOL_POLICY}{_V4_BBOX_ADDENDUM}"
     if normalized in {"v2", "v3"}:
         return f"{STATIC_CAD_HANDBOOK}\n{_V2_TOOL_POLICY}"
 

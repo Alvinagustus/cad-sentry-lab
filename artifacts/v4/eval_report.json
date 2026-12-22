@@ -1,0 +1,1156 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-22T09:36:00.659597+00:00",
+    "run_tag": "20261222T093516Z-da1ad7",
+    "mode": "v4",
+    "release": "cad-agent@v4-optimized",
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+    "mcp_url": "http://127.0.0.1:8000/mcp",
+    "concurrency": 5,
+    "sentry_sdk_version": "3.1.0",
+    "selected_tasks": [
+      "t1_l_bracket",
+      "t2_pcb_enclosure",
+      "t3_cable_comb",
+      "t4_fan_adapter",
+      "t5_din_rail_clip"
+    ]
+  },
+  "aggregate": {
+    "tasks_total": 5,
+    "tasks_passed": 3,
+    "pass_rate_pct": 60.0,
+    "watertight_count": 5,
+    "single_body_count": 4,
+    "bbox_ok_count": 3,
+    "total_duration_s": 131.269,
+    "total_tool_calls": 34,
+    "total_tool_errors": 23,
+    "total_tool_timeouts": 0,
+    "total_tool_payload_chars": 14818,
+    "total_prompt_tokens": 272013,
+    "total_cached_tokens": 197888,
+    "cache_hit_pct": 72.75,
+    "total_completion_tokens": 32223,
+    "total_tokens": 304236,
+    "estimated_cost_usd": 0.12418485,
+    "wall_clock_duration_s": 44.257
+  },
+  "sentry_cost_hook": {
+    "span_count": 166,
+    "gen_ai_cost_spans": 42,
+    "tool_spans_with_payload": 34,
+    "max_tool_output_bytes": 691,
+    "total_usd_cost": 0.12418486,
+    "total_input_cost_usd": 0.04684966,
+    "total_cache_read_cost_usd": 0.00237466,
+    "total_output_cost_usd": 0.0773352,
+    "trace_ids": [
+      "2b3a98f2ce68464b89fba2b99c4672d0",
+      "72855f96af204785bcafc4d1ab6874e4",
+      "954a3f49d9c447b4bcb280664d248b2e",
+      "ad082beb78d541aa8a91970c48f70539",
+      "c7aa4d90f3834ec29cead7f2d2736607"
+    ],
+    "sample_cost_span": {
+      "name": "chat deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "input_tokens": 2996,
+      "cache_read_tokens": 2688,
+      "output_tokens": 699,
+      "gen_ai.cost.input_tokens": 0.00021706,
+      "gen_ai.cost.cache_read.input_tokens": 3.226e-05,
+      "gen_ai.cost.output_tokens": 0.0016776,
+      "gen_ai.cost.total_tokens": 0.00189466
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "t1_l_bracket",
+      "part_id": "nema17_l_bracket",
+      "conversation_id": "v4-t1_l_bracket-20261222T093516Z-da1ad7",
+      "mode": "v4",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 23.728,
+      "error": null,
+      "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+      "trace_ids": [
+        "954a3f49d9c447b4bcb280664d248b2e"
+      ],
+      "llm_calls": 10,
+      "tool_calls": 9,
+      "compile_scad_calls": 9,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 8,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 2840,
+      "usage": {
+        "prompt_tokens": 67247,
+        "cached_tokens": 51968,
+        "cache_hit_pct": 77.28,
+        "completion_tokens": 7262,
+        "total_tokens": 74509,
+        "estimated_cost_usd": 0.02721982
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 4.801,
+          "assistant_excerpt": "Compiled successfully.\n\n**Key parameters**\n- Envelope: 50 \u00d7 50 \u00d7 45 mm, base on Z=0; legs 4 mm thick (base Z[0,4], faceplate Y[0,4]).\n- Pilot bore \u00d823 mm at X=25, Z=23, through the faceplate.\n- 4\u00d7 M3 clearance \u00d83.4 mm on 31 \u00d7 31 mm pitch (\u00b115.5 mm about the bore axis).\n- 2\u00d7 M4 slots: 4.5 mm wide \u00d7 12 mm long, rounded ends, centered at (X=10, Y=30) and (X=40, Y=30), through the 4 mm base.\n\n**Verification**\n- Bounding box: 50.0 \u00d7 50.0 \u00d7 45.0 mm (exact match, min at origin).\n- Watertight: yes; body"
+        },
+        {
+          "turn": 2,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 8,
+          "finish_reason": "tool_calls",
+          "duration_s": 18.36,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1736.13,
+          "payload_chars": 624,
+          "input_bytes": 1870,
+          "output_bytes": 624,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v4/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v4/nema17_l_bracket.stl\",\"compile_ms\":1663.68,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/nema17_l_bracket.stl\",\"exists\":true,\"file_size_bytes\":215395,\"is"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1392.25,
+          "payload_chars": 319,
+          "input_bytes": 2260,
+          "output_bytes": 334,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'nema17_l_bracket': sorted_bbox_mm=[45.0, 50.0, 70.0] misses expected [45.0, 50.0, 50.0] by 20.00 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing ex"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": true,
+          "latency_ms": 0.18,
+          "payload_chars": 207,
+          "input_bytes": 2260,
+          "output_bytes": 219,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Duplicate tool call blocked: identical arguments were already compiled in this turn. Either modify the OpenSCAD geometry to fix any remaining issue or finish your response without calling compile_scad again."
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1922.2,
+          "payload_chars": 319,
+          "input_bytes": 2250,
+          "output_bytes": 334,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'nema17_l_bracket': sorted_bbox_mm=[45.0, 50.0, 70.0] misses expected [45.0, 50.0, 50.0] by 20.00 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing ex"
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": true,
+          "latency_ms": 0.31,
+          "payload_chars": 207,
+          "input_bytes": 2250,
+          "output_bytes": 219,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Duplicate tool call blocked: identical arguments were already compiled in this turn. Either modify the OpenSCAD geometry to fix any remaining issue or finish your response without calling compile_scad again."
+        },
+        {
+          "turn": 2,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1543.62,
+          "payload_chars": 319,
+          "input_bytes": 2083,
+          "output_bytes": 334,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'nema17_l_bracket': sorted_bbox_mm=[45.0, 50.0, 70.0] misses expected [45.0, 50.0, 50.0] by 20.00 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing ex"
+        },
+        {
+          "turn": 2,
+          "step": 6,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1391.79,
+          "payload_chars": 319,
+          "input_bytes": 1831,
+          "output_bytes": 334,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'nema17_l_bracket': sorted_bbox_mm=[45.0, 50.0, 70.0] misses expected [45.0, 50.0, 50.0] by 20.00 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing ex"
+        },
+        {
+          "turn": 2,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": true,
+          "latency_ms": 0.15,
+          "payload_chars": 207,
+          "input_bytes": 1831,
+          "output_bytes": 219,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Duplicate tool call blocked: identical arguments were already compiled in this turn. Either modify the OpenSCAD geometry to fix any remaining issue or finish your response without calling compile_scad again."
+        },
+        {
+          "turn": 2,
+          "step": 8,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1373.63,
+          "payload_chars": 319,
+          "input_bytes": 1837,
+          "output_bytes": 334,
+          "trace_id": "954a3f49d9c447b4bcb280664d248b2e",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'nema17_l_bracket': sorted_bbox_mm=[45.0, 50.0, 70.0] misses expected [45.0, 50.0, 50.0] by 20.00 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing ex"
+        }
+      ],
+      "target_bbox_mm": [
+        50,
+        50,
+        45
+      ],
+      "failure_mode": "Coplanar difference() holes & gusset seams causing non-watertight meshes",
+      "grade": {
+        "passed": false,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": false
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          45.0,
+          50.0,
+          50.0
+        ],
+        "actual_sorted_bbox_mm": [
+          45.0,
+          50.0,
+          70.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          20.0
+        ],
+        "max_bbox_error_mm": 20.0,
+        "failure_reasons": [
+          "Sorted bbox [45.0, 50.0, 70.0] mm differs from target [45.0, 50.0, 50.0] mm by [0.0, 0.0, 20.0] mm (max error 20.0 mm > \u00b11.5 mm)."
+        ],
+        "metrics": {
+          "stl_path": "artifacts/v4/nema17_l_bracket.stl",
+          "exists": true,
+          "file_size_bytes": 217069,
+          "is_empty": false,
+          "vertex_count": 698,
+          "face_count": 1420,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 16801.115,
+          "signed_volume_mm3": 16801.115,
+          "extents_mm": [
+            70.0,
+            50.0,
+            45.0
+          ],
+          "sorted_bbox_mm": [
+            45.0,
+            50.0,
+            70.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            70.0,
+            50.0,
+            45.0
+          ],
+          "euler_number": -12,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t2_pcb_enclosure",
+      "part_id": "esp32_case_bottom",
+      "conversation_id": "v4-t2_pcb_enclosure-20261222T093516Z-da1ad7",
+      "mode": "v4",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 26.99,
+      "error": null,
+      "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+      "trace_ids": [
+        "c7aa4d90f3834ec29cead7f2d2736607"
+      ],
+      "llm_calls": 10,
+      "tool_calls": 9,
+      "compile_scad_calls": 9,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 8,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 3301,
+      "usage": {
+        "prompt_tokens": 69924,
+        "cached_tokens": 53376,
+        "cache_hit_pct": 76.33,
+        "completion_tokens": 8215,
+        "total_tokens": 78139,
+        "estimated_cost_usd": 0.03028531
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 4.689,
+          "assistant_excerpt": "Compiled successfully \u2014 `esp32_case_bottom` is a single watertight solid.\n\n**Key dimensions**\n- Outer envelope: 76 \u00d7 46 \u00d7 22 mm, base at Z=0, open top cavity (70 \u00d7 40 mm inner, 3 mm walls, 3 mm floor)\n- USB cutout: 12 mm (Y) \u00d7 7 mm (Z), centered at Y=23, Z=9, fully piercing the X=0 wall (cutter extended \u00b10.5 mm past both faces)\n- Standoffs: 4\u00d7 OD 6 mm, 6 mm tall above floor, at \u00b129 mm (X) / \u00b115 mm (Y) about the shell center (58 \u00d7 30 mm pattern); M2.5 blind pilots d=2.2 mm, 5 mm deep (bottom 1 mm"
+        },
+        {
+          "turn": 2,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 8,
+          "finish_reason": "tool_calls",
+          "duration_s": 21.872,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1133.76,
+          "payload_chars": 623,
+          "input_bytes": 1665,
+          "output_bytes": 623,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"esp32_case_bottom\",\"scad_path\":\"artifacts/v4/esp32_case_bottom.scad\",\"stl_path\":\"artifacts/v4/esp32_case_bottom.stl\",\"compile_ms\":926.23,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/esp32_case_bottom.stl\",\"exists\":true,\"file_size_bytes\":56161,\""
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1770.96,
+          "payload_chars": 353,
+          "input_bytes": 2854,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1158.69,
+          "payload_chars": 353,
+          "input_bytes": 2340,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": true,
+          "latency_ms": 0.17,
+          "payload_chars": 207,
+          "input_bytes": 2340,
+          "output_bytes": 219,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Duplicate tool call blocked: identical arguments were already compiled in this turn. Either modify the OpenSCAD geometry to fix any remaining issue or finish your response without calling compile_scad again."
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1367.65,
+          "payload_chars": 353,
+          "input_bytes": 2340,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        },
+        {
+          "turn": 2,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1046.01,
+          "payload_chars": 353,
+          "input_bytes": 2340,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        },
+        {
+          "turn": 2,
+          "step": 6,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1576.33,
+          "payload_chars": 353,
+          "input_bytes": 2340,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        },
+        {
+          "turn": 2,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 2220.42,
+          "payload_chars": 353,
+          "input_bytes": 2340,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        },
+        {
+          "turn": 2,
+          "step": 8,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 988.63,
+          "payload_chars": 353,
+          "input_bytes": 2340,
+          "output_bytes": 365,
+          "trace_id": "c7aa4d90f3834ec29cead7f2d2736607",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 108.0], volume_mm3=23627.528, body_count=3, is_watertight=True): Expected 1 connected solid body, found 3. Ensure all bosses, ribs, standoffs, gussets, and latches pene"
+        }
+      ],
+      "target_bbox_mm": [
+        76,
+        46,
+        22
+      ],
+      "failure_mode": "Floating internal standoffs (body_count > 1) & wall-thickness regressions on Turn 2",
+      "grade": {
+        "passed": false,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": false,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": false
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          22.0,
+          46.0,
+          76.0
+        ],
+        "actual_sorted_bbox_mm": [
+          22.0,
+          46.0,
+          108.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          32.0
+        ],
+        "max_bbox_error_mm": 32.0,
+        "failure_reasons": [
+          "Expected 1 connected body, found 3.",
+          "Sorted bbox [22.0, 46.0, 108.0] mm differs from target [22.0, 46.0, 76.0] mm by [0.0, 0.0, 32.0] mm (max error 32.0 mm > \u00b11.5 mm)."
+        ],
+        "metrics": {
+          "stl_path": "artifacts/v4/esp32_case_bottom.stl",
+          "exists": true,
+          "file_size_bytes": 132343,
+          "is_empty": false,
+          "vertex_count": 424,
+          "face_count": 840,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 3,
+          "volume_mm3": 23627.528,
+          "signed_volume_mm3": 23627.528,
+          "extents_mm": [
+            108.0,
+            46.0,
+            22.0
+          ],
+          "sorted_bbox_mm": [
+            22.0,
+            46.0,
+            108.0
+          ],
+          "bounds_min_mm": [
+            -32.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            76.0,
+            46.0,
+            22.0
+          ],
+          "euler_number": 4,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t3_cable_comb",
+      "part_id": "desk_cable_clip",
+      "conversation_id": "v4-t3_cable_comb-20261222T093516Z-da1ad7",
+      "mode": "v4",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 21.235,
+      "error": null,
+      "trace_id": "ad082beb78d541aa8a91970c48f70539",
+      "trace_ids": [
+        "ad082beb78d541aa8a91970c48f70539"
+      ],
+      "llm_calls": 8,
+      "tool_calls": 6,
+      "compile_scad_calls": 6,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 4,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 3272,
+      "usage": {
+        "prompt_tokens": 49111,
+        "cached_tokens": 36352,
+        "cache_hit_pct": 74.02,
+        "completion_tokens": 5342,
+        "total_tokens": 54453,
+        "estimated_cost_usd": 0.02091242
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "steps": 6,
+          "tool_calls": 5,
+          "tool_errors": 4,
+          "finish_reason": "stop",
+          "duration_s": 14.557,
+          "assistant_excerpt": "Compiled successfully.\n\n**Key parametric dimensions**\n- Envelope: 80 \u00d7 28 \u00d7 20 mm, base flat on Z=0\n- 5 slots, pitch 15.0 mm (centers at x = 10, 25, 40, 55, 70)\n- Slot mouth 5.5 mm \u2192 hull-flared neck \u2192 7.5 mm circular pocket at z = 9.0 mm\n- Outer profile corner radius 4.0 mm; Y-direction edge rounding 3.0 mm\n- $fn = 48 for smooth slot curvature\n\n**Verification**\n- Watertight: yes, single body (body_count = 1), 0 non-manifold edges\n- Bounding box: 80.0 \u00d7 28.0 \u00d7 20.0 mm (exact match)\n- Volume: 31,"
+        },
+        {
+          "turn": 2,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 6.326,
+          "assistant_excerpt": "Refinement compiled successfully.\n\n**Key parametric dimensions**\n- Envelope preserved: 80 \u00d7 28 \u00d7 20 mm, base flat on Z=0\n- 5 slots, pitch 15.0 mm; mouth 5.5 mm \u2192 7.5 mm pocket at z = 9.0 mm\n- Smoother edges: outer profile corner radius 5.0 mm, Y-edge rounding 4.0 mm, $fn = 64\n- Lead-in chamfer: 1.0 mm flare at each slot mouth (5.5 \u2192 7.5 mm over the top 1.0 mm)\n- M4 holes: through d = 4.4 mm, countersink d = 8.5 mm \u00d7 2.5 mm deep from underside, at x = 6.0 and 74.0 mm, y = 14.0 mm\n\n**Verification*"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1199.72,
+          "payload_chars": 362,
+          "input_bytes": 2891,
+          "output_bytes": 380,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "excerpt": "Error executing tool compile_scad: OpenSCAD syntax/compile error (exit 1) for 'desk_cable_clip': ERROR: The given mesh is not closed! Unable to convert to CGAL_Nef_Polyhedron.\nGeometries in cache: 31\nGeometry cache size in bytes: 476696\nCGAL Polyhedrons in cache: 1\nCGAL cache siz"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 389.72,
+          "payload_chars": 677,
+          "input_bytes": 2153,
+          "output_bytes": 689,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'desk_cable_clip' (bbox_sorted_mm=[0.0, 0.5, 74.0], volume_mm3=0.0, body_count=12, is_watertight=False): Mesh volume is 0.0 mm^3. Verify positive outer geometry is not completely subtracted or collapsed into 2D surfac"
+        },
+        {
+          "turn": 1,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1214.68,
+          "payload_chars": 679,
+          "input_bytes": 1973,
+          "output_bytes": 691,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'desk_cable_clip' (bbox_sorted_mm=[0.0, 20.0, 74.0], volume_mm3=0.0, body_count=99, is_watertight=False): Mesh volume is 0.0 mm^3. Verify positive outer geometry is not completely subtracted or collapsed into 2D surfa"
+        },
+        {
+          "turn": 1,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 280.71,
+          "payload_chars": 319,
+          "input_bytes": 1839,
+          "output_bytes": 334,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'desk_cable_clip': sorted_bbox_mm=[0.5, 28.0, 75.854] misses expected [20.0, 28.0, 80.0] by 19.50 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing ex"
+        },
+        {
+          "turn": 1,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 2172.14,
+          "payload_chars": 617,
+          "input_bytes": 1580,
+          "output_bytes": 617,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v4/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v4/desk_cable_clip.stl\",\"compile_ms\":2134.15,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/desk_cable_clip.stl\",\"exists\":true,\"file_size_bytes\":162533,\"is_emp"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 3675.96,
+          "payload_chars": 618,
+          "input_bytes": 2476,
+          "output_bytes": 618,
+          "trace_id": "ad082beb78d541aa8a91970c48f70539",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v4/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v4/desk_cable_clip.stl\",\"compile_ms\":3582.43,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/desk_cable_clip.stl\",\"exists\":true,\"file_size_bytes\":442350,\"is_emp"
+        }
+      ],
+      "target_bbox_mm": [
+        80,
+        28,
+        20
+      ],
+      "failure_mode": "$fn=128 + minkowski() triggering 30-60s CGAL CPU stalls in openscad.compile",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          20.0,
+          28.0,
+          80.0
+        ],
+        "actual_sorted_bbox_mm": [
+          20.0,
+          28.0,
+          80.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v4/desk_cable_clip.stl",
+          "exists": true,
+          "file_size_bytes": 442350,
+          "is_empty": false,
+          "vertex_count": 1298,
+          "face_count": 2600,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 30024.06,
+          "signed_volume_mm3": 30024.06,
+          "extents_mm": [
+            80.0,
+            28.0,
+            20.0
+          ],
+          "sorted_bbox_mm": [
+            20.0,
+            28.0,
+            80.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            80.0,
+            28.0,
+            20.0
+          ],
+          "euler_number": -2,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t4_fan_adapter",
+      "part_id": "fan_40_to_60_duct",
+      "conversation_id": "v4-t4_fan_adapter-20261222T093516Z-da1ad7",
+      "mode": "v4",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 43.793,
+      "error": null,
+      "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+      "trace_ids": [
+        "72855f96af204785bcafc4d1ab6874e4"
+      ],
+      "llm_calls": 7,
+      "tool_calls": 5,
+      "compile_scad_calls": 5,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 1,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 2844,
+      "usage": {
+        "prompt_tokens": 43382,
+        "cached_tokens": 32640,
+        "cache_hit_pct": 75.24,
+        "completion_tokens": 6070,
+        "total_tokens": 49452,
+        "estimated_cost_usd": 0.02140488
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 8.441,
+          "assistant_excerpt": "Compiled successfully.\n\n**Key parametric dimensions**\n- Bottom flange (Z 0\u20135): 60\u00d760 mm rounded square (R4), 56 mm bore, 4\u00d7 M4 \u00d84.4 mm on 50\u00d750 pitch\n- Top flange (Z 25\u201330): 40\u00d740 mm rounded square (R3), 37 mm bore, 4\u00d7 M3 \u00d83.4 mm on 32\u00d732 pitch\n- Loft: hull of the two rounded-square profiles (Z 0\u219230) with a matching inner hull of \u00d856\u2192\u00d837 circles; nominal wall \u22482.5 mm at the narrowest (top) section, thicker toward the base\n- All holes and airways extended \u00b10.5\u20131.0 mm past entry/exit faces\n\n**Veri"
+        },
+        {
+          "turn": 2,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "steps": 5,
+          "tool_calls": 4,
+          "tool_errors": 1,
+          "finish_reason": "stop",
+          "duration_s": 35.085,
+          "assistant_excerpt": "Compiled successfully \u2014 bbox now exactly 60 \u00d7 60 \u00d7 30 mm.\n\n**Key dimensions**\n- Bottom flange (Z 0\u20135): 60\u00d760 mm rounded square (R4), \u00d856 mm bore, 4\u00d7 M4 \u00d84.4 mm on 50\u00d750 pitch\n- Top flange (Z 25\u201330): 40\u00d740 mm rounded square (R3), \u00d837 mm bore, 4\u00d7 M3 \u00d83.4 mm on 32\u00d732 pitch\n- Airway: single continuous cone hull from \u00d856 (Z \u22121) to \u00d837 (Z +31), fully open at both ends\n- Flange edges thickened with inward boss rings (\u00d861 bottom / \u00d841 top, 5 mm tall) that stay inside the envelope\n\n**Verification**\n- Bou"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 4958.45,
+          "payload_chars": 631,
+          "input_bytes": 2571,
+          "output_bytes": 631,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v4/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"compile_ms\":4872.74,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"exists\":true,\"file_size_bytes\":425254"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 6138.75,
+          "payload_chars": 320,
+          "input_bytes": 3160,
+          "output_bytes": 335,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "excerpt": "Error executing tool compile_scad: Bounding-box verification failed for 'fan_40_to_60_duct': sorted_bbox_mm=[30.01, 62.0, 62.0] misses expected [30.0, 60.0, 60.0] by 2.00 mm (tolerance \u00b11.5 mm) \u2014 check for collapsed offset() (e.g. offset(r) where 2*r >= wall thickness), missing e"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 6304.79,
+          "payload_chars": 635,
+          "input_bytes": 2857,
+          "output_bytes": 635,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v4/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"compile_ms\":6224.02,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"exists\":true,\"file_size_bytes\":477690"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 5906.52,
+          "payload_chars": 631,
+          "input_bytes": 2804,
+          "output_bytes": 631,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v4/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"compile_ms\":5830.93,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"exists\":true,\"file_size_bytes\":418289"
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 6490.99,
+          "payload_chars": 627,
+          "input_bytes": 2783,
+          "output_bytes": 627,
+          "trace_id": "72855f96af204785bcafc4d1ab6874e4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v4/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"compile_ms\":6420.07,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/fan_40_to_60_duct.stl\",\"exists\":true,\"file_size_bytes\":405970"
+        }
+      ],
+      "target_bbox_mm": [
+        60,
+        60,
+        30
+      ],
+      "failure_mode": "Lofted hull() / difference() sealing the inner airway or creating zero-thickness faces",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          30.0,
+          60.0,
+          60.0
+        ],
+        "actual_sorted_bbox_mm": [
+          30.0,
+          60.0,
+          60.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v4/fan_40_to_60_duct.stl",
+          "exists": true,
+          "file_size_bytes": 405970,
+          "is_empty": false,
+          "vertex_count": 1248,
+          "face_count": 2496,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 24708.7,
+          "signed_volume_mm3": 24708.7,
+          "extents_mm": [
+            60.0,
+            60.0,
+            30.0
+          ],
+          "sorted_bbox_mm": [
+            30.0,
+            60.0,
+            60.0
+          ],
+          "bounds_min_mm": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            30.0,
+            30.0,
+            30.0
+          ],
+          "euler_number": 0,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t5_din_rail_clip",
+      "part_id": "din_mount_plate",
+      "conversation_id": "v4-t5_din_rail_clip-20261222T093516Z-da1ad7",
+      "mode": "v4",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 15.523,
+      "error": null,
+      "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+      "trace_ids": [
+        "2b3a98f2ce68464b89fba2b99c4672d0"
+      ],
+      "llm_calls": 7,
+      "tool_calls": 5,
+      "compile_scad_calls": 5,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 2,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 2561,
+      "usage": {
+        "prompt_tokens": 42349,
+        "cached_tokens": 23552,
+        "cache_hit_pct": 55.61,
+        "completion_tokens": 5334,
+        "total_tokens": 47683,
+        "estimated_cost_usd": 0.02436242
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "steps": 5,
+          "tool_calls": 4,
+          "tool_errors": 2,
+          "finish_reason": "stop",
+          "duration_s": 11.697,
+          "assistant_excerpt": "The DIN rail mounting plate clip compiled successfully as a single watertight solid.\n\n**Key parametric dimensions**\n- Envelope: 48 \u00d7 42 \u00d7 14 mm, plate flat on Z=0\n- Base plate: 48 \u00d7 42 \u00d7 4 mm (Z=0..4)\n- Device holes: 4\u00d7 M3 clearance d=3.4 mm on 36 \u00d7 28 mm grid\n- DIN rail: 35 mm top-hat, jaw inner span 35.2 mm (Y), lip clearance 1.4 mm, lip flange 1.0 mm\n- Hook/latch: 10 mm tall (Z=4..14), 3.4 mm effective wall, 40 mm long along X, rail centered on Y=0\n\n**Verification status**\n- Bounding box: exa"
+        },
+        {
+          "turn": 2,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 3.641,
+          "assistant_excerpt": "The refined clip compiled successfully as a single watertight solid.\n\n**Key parametric dimensions**\n- Envelope: 48 \u00d7 42 \u00d7 14 mm, plate flat on Z=0\n- Base plate: 48 \u00d7 42 \u00d7 4 mm; device holes 4\u00d7 M3 d=3.4 mm on 36 \u00d7 28 mm grid\n- DIN rail: 35 mm top-hat, jaw inner span 35.2 mm, lip clearance 1.4 mm, lip flange 1.0 mm\n- Upper hook: 10 mm tall, 3.4 mm wall, plus new **root shoulder** 6.0 mm inward \u00d7 4.0 mm tall \u00d7 40 mm long for stiffening\n- Lower latch: 10 mm spring arm with new **pry tab slot** 6.0 \u00d7"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1528.15,
+          "payload_chars": 351,
+          "input_bytes": 3250,
+          "output_bytes": 363,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'din_mount_plate' (bbox_sorted_mm=[14.0, 63.61, 68.0], volume_mm3=11447.796, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penetr"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 383.17,
+          "payload_chars": 350,
+          "input_bytes": 2081,
+          "output_bytes": 362,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'din_mount_plate' (bbox_sorted_mm=[14.0, 62.6, 68.0], volume_mm3=11156.916, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penetra"
+        },
+        {
+          "turn": 1,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 1099.08,
+          "payload_chars": 621,
+          "input_bytes": 2049,
+          "output_bytes": 621,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v4/din_mount_plate.scad\",\"stl_path\":\"artifacts/v4/din_mount_plate.stl\",\"compile_ms\":1065.99,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":92455,\"is_empt"
+        },
+        {
+          "turn": 1,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 542.54,
+          "payload_chars": 619,
+          "input_bytes": 2131,
+          "output_bytes": 619,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v4/din_mount_plate.scad\",\"stl_path\":\"artifacts/v4/din_mount_plate.stl\",\"compile_ms\":491.1,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":91311,\"is_empty\""
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "is_duplicate": false,
+          "latency_ms": 564.04,
+          "payload_chars": 620,
+          "input_bytes": 3009,
+          "output_bytes": 620,
+          "trace_id": "2b3a98f2ce68464b89fba2b99c4672d0",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v4/din_mount_plate.scad\",\"stl_path\":\"artifacts/v4/din_mount_plate.stl\",\"compile_ms\":523.56,\"fn_clamped\":false,\"metrics\":{\"stl_path\":\"artifacts/v4/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":94578,\"is_empty"
+        }
+      ],
+      "target_bbox_mm": [
+        48,
+        42,
+        14
+      ],
+      "failure_mode": "Disconnected latch geometry & verbose inspect_mesh vertex dumps snowballing tokens",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          14.0,
+          42.0,
+          48.0
+        ],
+        "actual_sorted_bbox_mm": [
+          14.0,
+          42.0,
+          48.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v4/din_mount_plate.stl",
+          "exists": true,
+          "file_size_bytes": 94578,
+          "is_empty": false,
+          "vertex_count": 300,
+          "face_count": 608,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 11753.442,
+          "signed_volume_mm3": 11753.442,
+          "extents_mm": [
+            48.0,
+            42.0,
+            14.0
+          ],
+          "sorted_bbox_mm": [
+            14.0,
+            42.0,
+            48.0
+          ],
+          "bounds_min_mm": [
+            -24.0,
+            -21.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            24.0,
+            21.0,
+            14.0
+          ],
+          "euler_number": -4,
+          "non_manifold_edge_count": 0
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -280,6 +281,43 @@ def _extract_mcp_result_text(result: Any) -> tuple[str, bool]:
     return "", is_error
 
 
+DUPLICATE_TOOL_BLOCK_MESSAGE = (
+    "Duplicate tool call blocked: identical arguments were already compiled in this turn. "
+    "Either modify the OpenSCAD geometry to fix any remaining issue or finish your response "
+    "without calling compile_scad again."
+)
+
+
+def build_request_messages(
+    messages: list[dict[str, Any]],
+    mode: str,
+    *,
+    turn_idx: int = 1,
+    step_idx: int = 1,
+) -> list[dict[str, Any]]:
+    """Build LLM request messages for the active release mode.
+
+    - v1: mutates dynamic system header at index 0 (busts KV cache), keeps full history.
+    - v2/v3: prunes tool outputs older than the last 2 tool messages.
+    - v4: strictly append-only (preserves Nebius implicit KV prefix cache).
+    """
+    normalized = mode.strip().lower()
+    if normalized == "v1":
+        messages[0] = {
+            "role": "system",
+            "content": build_system_prompt(mode, turn_index=turn_idx, step_index=step_idx),
+        }
+        return messages
+    if normalized == "v4":
+        return messages
+    return prune_history_v2(messages, keep_last=2)
+
+
+def _canonical_args_hash(parsed_args: dict[str, Any]) -> str:
+    canonical = json.dumps(parsed_args, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 async def _execute_tool_call(
     session: ClientSession,
     tc: Any,
@@ -291,6 +329,7 @@ async def _execute_tool_call(
     turn_idx: int,
     step_idx: int,
     trace_id: str | None,
+    seen_tool_hashes: dict[tuple[str, str], str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Execute one MCP tool call inside a traced gen_ai.execute_tool span."""
     t_name = tc.function.name
@@ -306,6 +345,10 @@ async def _execute_tool_call(
         raw_args if raw_args.strip() else json.dumps(parsed_args, ensure_ascii=False)
     )
     tool_t0 = time.perf_counter()
+    args_key = (t_name, _canonical_args_hash(parsed_args))
+    is_duplicate = (
+        mode == "v4" and seen_tool_hashes is not None and args_key in seen_tool_hashes
+    )
 
     with sentry_sdk.start_span(
         name=f"execute_tool {t_name}",
@@ -321,12 +364,19 @@ async def _execute_tool_call(
             "cad.mode": mode,
         },
     ) as tool_span:
-        try:
-            result = await session.call_tool(t_name, parsed_args)
-            result_text, is_error = _extract_mcp_result_text(result)
-        except Exception as exc:
-            result_text = f"MCP tool call exception: {type(exc).__name__}: {exc}"
+        if is_duplicate:
+            result_text = DUPLICATE_TOOL_BLOCK_MESSAGE
             is_error = True
+            tool_span.set_attribute("cad.duplicate_call", True)
+        else:
+            try:
+                result = await session.call_tool(t_name, parsed_args)
+                result_text, is_error = _extract_mcp_result_text(result)
+            except Exception as exc:
+                result_text = f"MCP tool call exception: {type(exc).__name__}: {exc}"
+                is_error = True
+            if mode == "v4" and seen_tool_hashes is not None:
+                seen_tool_hashes[args_key] = result_text
 
         tool_output_json = _format_tool_payload_json(result_text)
         tool_ms = round((time.perf_counter() - tool_t0) * 1000.0, 2)
@@ -346,6 +396,7 @@ async def _execute_tool_call(
         "tool": t_name,
         "is_error": is_error,
         "is_timeout": is_timeout,
+        "is_duplicate": is_duplicate,
         "latency_ms": tool_ms,
         "payload_chars": payload_chars,
         "input_bytes": len(tool_input_json.encode("utf-8")),
@@ -381,6 +432,7 @@ async def _run_turn(
     turn_start = time.perf_counter()
     messages.append({"role": "user", "content": user_prompt})
     turn_events: list[dict[str, Any]] = []
+    seen_tool_hashes: dict[tuple[str, str], str] = {}
     stats = {
         "llm_calls": 0,
         "prompt_tokens": 0,
@@ -411,14 +463,9 @@ async def _run_turn(
 
         for step_idx in range(1, max_steps_per_turn + 1):
             turn_steps = step_idx
-            if mode == "v1":
-                messages[0] = {
-                    "role": "system",
-                    "content": build_system_prompt(mode, turn_index=turn_idx, step_index=step_idx),
-                }
-                request_messages = messages
-            else:
-                request_messages = prune_history_v2(messages, keep_last=2)
+            request_messages = build_request_messages(
+                messages, mode, turn_idx=turn_idx, step_idx=step_idx
+            )
 
             response = await client.chat.completions.create(
                 model=model_id,
@@ -480,6 +527,7 @@ async def _run_turn(
                     turn_idx=turn_idx,
                     step_idx=step_idx,
                     trace_id=turn_trace_id,
+                    seen_tool_hashes=seen_tool_hashes if mode == "v4" else None,
                 )
                 turn_events.append(event)
                 messages.append(tool_msg)

@@ -2,19 +2,27 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+import sentry_sdk
+from mcp.server.mcpserver.exceptions import ToolError
 
 from agent.runner import (
     DEFAULT_MODEL_ID,
+    DUPLICATE_TOOL_BLOCK_MESSAGE,
     TELEMETRY_TRACKER,
+    _execute_tool_call,
     attach_nebius_costs,
+    build_request_messages,
     compute_usd_cost,
     prune_history_v2,
     require_env,
 )
+from server.cad_mcp import validate_expected_bbox
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -110,6 +118,7 @@ def test_require_env_raises_clear_runtime_error(monkeypatch: pytest.MonkeyPatch)
         ("v1", 5, set()),
         ("v2", 4, {"desk_cable_clip"}),
         ("v3", 5, set()),
+        ("v4", 5, set()),
     ],
 )
 def test_committed_artifacts_integrity(
@@ -139,3 +148,147 @@ def test_committed_artifacts_integrity(
             stl_present += 1
 
     assert stl_present == expected_stl_count
+
+
+def test_v4_append_only_messages_preserves_older_tool_outputs() -> None:
+    """v4 keeps messages strictly append-only (no mutation of older tool messages)."""
+    messages = [
+        {"role": "system", "content": "static system prompt"},
+        {"role": "user", "content": "turn 1"},
+        {"role": "tool", "name": "compile_scad", "content": "tool-1-payload"},
+        {"role": "tool", "name": "compile_scad", "content": "tool-2-payload"},
+        {"role": "tool", "name": "compile_scad", "content": "tool-3-payload"},
+    ]
+    v4_msgs = build_request_messages(messages, mode="v4")
+    v3_msgs = build_request_messages(messages, mode="v3")
+
+    assert v4_msgs[2]["content"] == "tool-1-payload"
+    assert v4_msgs[3]["content"] == "tool-2-payload"
+    assert v4_msgs[4]["content"] == "tool-3-payload"
+    assert v3_msgs[2]["content"] == "[pruned older tool output]"
+
+
+def test_v4_expected_bbox_validation_raises_and_passes() -> None:
+    """v4 semantic bbox check raises ToolError when drift > 1.5 mm and passes when <= 1.5 mm."""
+    class _DummySpan:
+        def __init__(self) -> None:
+            self.attrs: dict[str, object] = {}
+            self.status: str | None = None
+
+        def set_attribute(self, k: str, v: object) -> None:
+            self.attrs[k] = v
+
+    # Drift 37.5 mm (reproduces V3 t1_l_bracket collapsed faceplate) -> ToolError
+    bad_span = _DummySpan()
+    with pytest.raises(ToolError, match=r"misses expected \[45\.0, 50\.0, 50\.0\] by 37\.50 mm"):
+        validate_expected_bbox(
+            "nema17_l_bracket",
+            {"sorted_bbox_mm": [7.5, 50.0, 66.0]},
+            [50, 50, 45],
+            span=bad_span,
+            mode="v4",
+        )
+    assert bad_span.status == "error"
+    assert bad_span.attrs["cad.bbox_drift_mm"] == 37.5
+
+    # Drift 0.5 mm (within ±1.5 mm) -> passes
+    ok_span = _DummySpan()
+    drift = validate_expected_bbox(
+        "nema17_l_bracket",
+        {"sorted_bbox_mm": [45.0, 49.5, 50.0]},
+        [50, 50, 45],
+        span=ok_span,
+        mode="v4",
+    )
+    assert drift == 0.5
+    assert ok_span.status is None
+    assert ok_span.attrs["cad.expected_bbox_mm"] == "[45.0, 50.0, 50.0]"
+
+
+def test_v4_duplicate_tool_call_circuit_breaker(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Identical tool args in the same turn are blocked in v4 with cad.duplicate_call=True."""
+    captured_spans: list[dict[str, object]] = []
+
+    class _FakeSpan:
+        def __init__(self, name: str, attributes: dict[str, object] | None = None) -> None:
+            self.name = name
+            self.attrs = dict(attributes or {})
+            self.status: str | None = None
+
+        def __enter__(self) -> "_FakeSpan":
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            captured_spans.append({"name": self.name, "status": self.status, "attrs": self.attrs})
+
+        def set_attribute(self, k: str, v: object) -> None:
+            self.attrs[k] = v
+
+    monkeypatch.setattr(
+        sentry_sdk,
+        "start_span",
+        lambda name, attributes=None, **kw: _FakeSpan(name, attributes),
+    )
+
+    class _FakeSession:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        async def call_tool(self, name: str, args: dict[str, object]) -> object:
+            self.calls += 1
+            return SimpleNamespace(
+                is_error=False,
+                content=[SimpleNamespace(text='{"status":"ok"}')],
+                structured_content=None,
+            )
+
+    session = _FakeSession()
+    seen: dict[tuple[str, str], str] = {}
+
+    tc1 = SimpleNamespace(
+        id="call_1",
+        function=SimpleNamespace(name="compile_scad", arguments='{"part_id":"p1","scad_code":"cube(10);"}'),
+    )
+    # Different key order, identical canonical payload
+    tc2 = SimpleNamespace(
+        id="call_2",
+        function=SimpleNamespace(name="compile_scad", arguments='{"scad_code":"cube(10);","part_id":"p1"}'),
+    )
+
+    ev1, msg1 = asyncio.run(
+        _execute_tool_call(
+            session,  # type: ignore[arg-type]
+            tc1,
+            conversation_id="conv-v4",
+            task_id="t1",
+            part_id="p1",
+            mode="v4",
+            turn_idx=1,
+            step_idx=1,
+            trace_id="aaaa",
+            seen_tool_hashes=seen,
+        )
+    )
+    ev2, msg2 = asyncio.run(
+        _execute_tool_call(
+            session,  # type: ignore[arg-type]
+            tc2,
+            conversation_id="conv-v4",
+            task_id="t1",
+            part_id="p1",
+            mode="v4",
+            turn_idx=1,
+            step_idx=2,
+            trace_id="aaaa",
+            seen_tool_hashes=seen,
+        )
+    )
+
+    assert session.calls == 1
+    assert ev1["is_duplicate"] is False and ev1["is_error"] is False
+    assert ev2["is_duplicate"] is True and ev2["is_error"] is True
+    assert msg2["content"] == DUPLICATE_TOOL_BLOCK_MESSAGE
+    assert captured_spans[1]["status"] == "error"
+    assert captured_spans[1]["attrs"]["cad.duplicate_call"] is True
+    assert captured_spans[1]["attrs"]["mcp.tool.result.is_error"] is True
+

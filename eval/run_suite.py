@@ -7,6 +7,7 @@ import asyncio
 import json
 import os
 import sys
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -124,13 +125,14 @@ def _print_summary(report: dict[str, Any]) -> None:
 
 async def _async_main(args: argparse.Namespace) -> None:
     mode = (args.mode or os.getenv("AGENT_MODE", "v1")).strip().lower()
-    if mode not in {"v1", "v2", "v3"}:
-        raise ValueError(f"Unsupported mode={mode!r}; expected 'v1', 'v2', or 'v3'.")
+    if mode not in {"v1", "v2", "v3", "v4"}:
+        raise ValueError(f"Unsupported mode={mode!r}; expected 'v1', 'v2', 'v3', or 'v4'.")
 
     default_releases = {
         "v1": "cad-agent@v1-baseline",
         "v2": "cad-agent@v2-fixed",
         "v3": "cad-agent@v3-unmasked",
+        "v4": "cad-agent@v4-optimized",
     }
     default_release = default_releases[mode]
     release = os.getenv("SENTRY_RELEASE", default_release).strip()
@@ -139,6 +141,8 @@ async def _async_main(args: argparse.Namespace) -> None:
     model_id = env["MODEL_ID"]
     artifacts_dir = Path(args.artifacts_dir or os.getenv("ARTIFACTS_DIR", str(REPO_ROOT / "artifacts"))).resolve()
     tasks_path = Path(args.tasks_file).resolve()
+    concurrency = args.concurrency if args.concurrency is not None else (5 if mode == "v4" else 1)
+    concurrency = max(1, int(concurrency))
 
     all_tasks: list[dict[str, Any]] = json.loads(tasks_path.read_text(encoding="utf-8"))
     if args.task:
@@ -156,9 +160,9 @@ async def _async_main(args: argparse.Namespace) -> None:
     mode_dir = artifacts_dir / mode
     mode_dir.mkdir(parents=True, exist_ok=True)
 
-    results: list[dict[str, Any]] = []
-    # Strictly sequential execution across tasks (never parallel).
-    for task in tasks:
+    suite_t0 = time.perf_counter()
+
+    async def _run_and_grade(task: dict[str, Any]) -> dict[str, Any]:
         print(f"[run_suite] Running {task['id']} ({task['part_id']}) in mode={mode}...", flush=True)
         agent_result = await run_task(
             task=task,
@@ -177,7 +181,6 @@ async def _async_main(args: argparse.Namespace) -> None:
         agent_result["target_bbox_mm"] = task["target_bbox_mm"]
         agent_result["failure_mode"] = task.get("failure_mode", "")
         agent_result["grade"] = grade
-        results.append(agent_result)
 
         print(
             f"[run_suite] Finished {task['id']}: passed={grade['passed']} "
@@ -186,8 +189,26 @@ async def _async_main(args: argparse.Namespace) -> None:
             f"errs={agent_result['tool_errors']} time={agent_result['duration_s']}s",
             flush=True,
         )
+        return agent_result
 
+    if concurrency > 1 and len(tasks) > 1:
+        sem = asyncio.Semaphore(concurrency)
+
+        async def _bounded(task: dict[str, Any]) -> dict[str, Any]:
+            async with sem:
+                return await _run_and_grade(task)
+
+        results = list(await asyncio.gather(*(_bounded(t) for t in tasks)))
+    else:
+        results = []
+        for task in tasks:
+            results.append(await _run_and_grade(task))
+
+    wall_clock_duration_s = round(time.perf_counter() - suite_t0, 3)
     sentry_sdk.flush(timeout=10.0)
+
+    aggregate = _build_aggregate(results)
+    aggregate["wall_clock_duration_s"] = wall_clock_duration_s
 
     report = {
         "meta": {
@@ -197,10 +218,11 @@ async def _async_main(args: argparse.Namespace) -> None:
             "release": release,
             "model_id": model_id,
             "mcp_url": mcp_url,
+            "concurrency": concurrency,
             "sentry_sdk_version": sentry_sdk.VERSION,
             "selected_tasks": [t["id"] for t in tasks],
         },
-        "aggregate": _build_aggregate(results),
+        "aggregate": aggregate,
         "sentry_cost_hook": TELEMETRY_TRACKER.snapshot(),
         "tasks": results,
     }
@@ -208,13 +230,14 @@ async def _async_main(args: argparse.Namespace) -> None:
     report_path = mode_dir / "eval_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     _print_summary(report)
+    print(f"Wall-clock duration: {wall_clock_duration_s:.2f}s (concurrency={concurrency})")
     print(f"\nReport written to: {report_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run cad-sentry-lab CAD benchmark suite.")
     parser.add_argument("--task", default=None, help="Run only a single task ID (e.g. t1_l_bracket)")
-    parser.add_argument("--mode", default=None, choices=["v1", "v2", "v3"], help="Override AGENT_MODE")
+    parser.add_argument("--mode", default=None, choices=["v1", "v2", "v3", "v4"], help="Override AGENT_MODE")
     parser.add_argument("--mcp-url", default=None, help="Override MCP_URL")
     parser.add_argument(
         "--tasks-file",
@@ -223,6 +246,12 @@ def main() -> None:
     )
     parser.add_argument("--artifacts-dir", default=None, help="Override ARTIFACTS_DIR")
     parser.add_argument("--max-steps", type=int, default=8, help="Max LLM steps per turn")
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=None,
+        help="Max concurrent tasks (default: 1 for v1-v3, 5 for v4)",
+    )
     args = parser.parse_args()
     asyncio.run(_async_main(args))
 
