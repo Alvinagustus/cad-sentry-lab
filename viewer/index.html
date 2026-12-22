@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cad-sentry-lab — V1 vs V2 vs V3 STL Viewer</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --pass: #2ea043;
+      --fail: #f85149;
+      --accent: #58a6ff;
+      --v1: #d29922;
+      --v2: #f85149;
+      --v3: #3fb950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .brand span.tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--accent); font-weight: 500;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    select, button, label.btn {
+      background: #21262d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    button:hover, label.btn:hover, select:hover { border-color: var(--accent); }
+    button.active { background: #1f6feb33; border-color: var(--accent); color: var(--accent); }
+    input[type="file"] { display: none; }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--border);
+      min-height: 0;
+    }
+    .pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      min-height: 0;
+    }
+    .pane-head {
+      padding: 8px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 6px;
+    }
+    .pane-title { display: flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot.v1 { background: var(--v1); }
+    .dot.v2 { background: var(--v2); }
+    .dot.v3 { background: var(--v3); }
+    .badge {
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); color: var(--muted); flex-shrink: 0;
+    }
+    .badge.pass { color: #3fb950; border-color: #2ea04366; background: #2ea04322; }
+    .badge.fail { color: #ff7b72; border-color: #f8514966; background: #f8514922; }
+    .viewport { flex: 1; position: relative; min-height: 0; }
+    .viewport.dragover::after {
+      content: "Drop .stl file here";
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: #1f6feb33; border: 2px dashed var(--accent);
+      font-size: 15px; font-weight: 600; pointer-events: none;
+    }
+    .empty-msg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 12px; text-align: center; padding: 16px;
+      white-space: pre-line; pointer-events: none;
+    }
+    .metrics {
+      padding: 8px 10px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 11px;
+    }
+    .metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .metric .k { color: var(--muted); margin-bottom: 1px; font-size: 10px; }
+    .metric .v { font-weight: 600; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>cad-sentry-lab</span>
+      <span class="tag">V1 Baseline → V2 Masked Error → V3 Unmasked Fix</span>
+    </div>
+    <div class="controls">
+      <select id="taskSelect" aria-label="Select benchmark task">
+        <option value="t1_l_bracket" data-part="nema17_l_bracket">t1_l_bracket — nema17_l_bracket (50×50×45)</option>
+        <option value="t2_pcb_enclosure" data-part="esp32_case_bottom">t2_pcb_enclosure — esp32_case_bottom (76×46×22)</option>
+        <option value="t3_cable_comb" data-part="desk_cable_clip">t3_cable_comb — desk_cable_clip (80×28×20)</option>
+        <option value="t4_fan_adapter" data-part="fan_40_to_60_duct">t4_fan_adapter — fan_40_to_60_duct (60×60×30)</option>
+        <option value="t5_din_rail_clip" data-part="din_mount_plate">t5_din_rail_clip — din_mount_plate (48×42×14)</option>
+      </select>
+      <button id="toggleWire">Wireframe</button>
+      <button id="toggleBBox" class="active">BBox</button>
+      <button id="toggleSync" class="active">Sync Orbit</button>
+      <button id="resetCam">Reset</button>
+      <label class="btn" for="v1File">V1 STL</label>
+      <input id="v1File" type="file" accept=".stl" />
+      <label class="btn" for="v2File">V2 STL</label>
+      <input id="v2File" type="file" accept=".stl" />
+      <label class="btn" for="v3File">V3 STL</label>
+      <input id="v3File" type="file" accept=".stl" />
+    </div>
+  </header>
+
+  <main>
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title"><span class="dot v1"></span>v1-baseline (Unverified)</div>
+        <span class="badge" id="v1Badge">No report</span>
+      </div>
+      <div class="viewport" id="v1Viewport">
+        <div class="empty-msg" id="v1Empty">Loading artifacts/v1 STL…</div>
+      </div>
+      <div class="metrics" id="v1Metrics">
+        <div class="metric"><div class="k">Watertight / Bodies</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">BBox (mm)</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Volume / Errs</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Tokens / USD</div><div class="v">—</div></div>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title"><span class="dot v2"></span>v2-fixed (Masked Tool Error)</div>
+        <span class="badge" id="v2Badge">No report</span>
+      </div>
+      <div class="viewport" id="v2Viewport">
+        <div class="empty-msg" id="v2Empty">Loading artifacts/v2 STL…</div>
+      </div>
+      <div class="metrics" id="v2Metrics">
+        <div class="metric"><div class="k">Watertight / Bodies</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">BBox (mm)</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Volume / Errs</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Tokens / USD</div><div class="v">—</div></div>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title"><span class="dot v3"></span>v3-unmasked (ToolError Diagnostics)</div>
+        <span class="badge" id="v3Badge">No report</span>
+      </div>
+      <div class="viewport" id="v3Viewport">
+        <div class="empty-msg" id="v3Empty">Loading artifacts/v3 STL…</div>
+      </div>
+      <div class="metrics" id="v3Metrics">
+        <div class="metric"><div class="k">Watertight / Bodies</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">BBox (mm)</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Volume / Errs</div><div class="v">—</div></div>
+        <div class="metric"><div class="k">Tokens / USD</div><div class="v">—</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+    const MODES = ["v1", "v2", "v3"];
+    const loader = new STLLoader();
+    const state = {
+      wireframe: false,
+      showBBox: true,
+      syncOrbit: true,
+      reports: { v1: null, v2: null, v3: null },
+      syncing: false,
+    };
+
+    function createPane(id, colorHex) {
+      const container = document.getElementById(`${id}Viewport`);
+      const emptyEl = document.getElementById(`${id}Empty`);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0e1117);
+
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+      camera.position.set(85, 70, 95);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x334155, 0.9));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      keyLight.position.set(80, 120, 60);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+      fillLight.position.set(-80, 40, -60);
+      scene.add(fillLight);
+
+      const grid = new THREE.GridHelper(120, 12, 0x30363d, 0x21262d);
+      scene.add(grid);
+
+      const pane = { id, colorHex, container, emptyEl, scene, camera, renderer, controls, mesh: null, bboxHelper: null };
+
+      function resize() {
+        const w = Math.max(1, container.clientWidth);
+        const h = Math.max(1, container.clientHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        renderer.domElement.style.width = `${w}px`;
+        renderer.domElement.style.height = `${h}px`;
+      }
+      new ResizeObserver(resize).observe(container);
+      resize();
+
+      return pane;
+    }
+
+    const panes = {
+      v1: createPane("v1", 0xd29922),
+      v2: createPane("v2", 0xf85149),
+      v3: createPane("v3", 0x3fb950),
+    };
+
+    function bindSync(source) {
+      source.controls.addEventListener("change", () => {
+        if (!state.syncOrbit || state.syncing) return;
+        state.syncing = true;
+        for (const mode of MODES) {
+          const target = panes[mode];
+          if (target === source) continue;
+          target.camera.position.copy(source.camera.position);
+          target.controls.target.copy(source.controls.target);
+          target.controls.update();
+        }
+        state.syncing = false;
+      });
+    }
+    MODES.forEach((m) => bindSync(panes[m]));
+
+    function clearMesh(pane) {
+      if (pane.mesh) {
+        pane.scene.remove(pane.mesh);
+        pane.mesh.geometry.dispose();
+        pane.mesh.material.dispose();
+        pane.mesh = null;
+      }
+      if (pane.bboxHelper) {
+        pane.scene.remove(pane.bboxHelper);
+        pane.bboxHelper.geometry.dispose();
+        pane.bboxHelper.material.dispose();
+        pane.bboxHelper = null;
+      }
+    }
+
+    function applyGeometry(pane, geometry, label) {
+      clearMesh(pane);
+      geometry.computeVertexNormals();
+      // OpenSCAD exports Z-up; rotate into Three.js Y-up for natural orbiting
+      geometry.rotateX(-Math.PI / 2);
+      geometry.computeBoundingBox();
+      const box = geometry.boundingBox;
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+      geometry.translate(-center.x, -box.min.y, -center.z);
+      geometry.computeBoundingBox();
+
+      const material = new THREE.MeshStandardMaterial({
+        color: pane.colorHex,
+        metalness: 0.25,
+        roughness: 0.45,
+        wireframe: state.wireframe,
+        side: THREE.DoubleSide,
+      });
+      pane.mesh = new THREE.Mesh(geometry, material);
+      pane.scene.add(pane.mesh);
+
+      pane.bboxHelper = new THREE.BoxHelper(pane.mesh, 0x58a6ff);
+      pane.bboxHelper.visible = state.showBBox;
+      pane.scene.add(pane.bboxHelper);
+
+      const maxDim = Math.max(size.x, size.y, size.z, 20);
+      pane.camera.position.set(maxDim * 1.45, maxDim * 1.15, maxDim * 1.55);
+      pane.controls.target.set(0, size.y / 2, 0);
+      pane.controls.update();
+
+      pane.emptyEl.textContent = "";
+      pane.emptyEl.style.display = "none";
+      if (label) pane.container.dataset.loaded = label;
+    }
+
+    async function loadStlUrl(pane, url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buf = await res.arrayBuffer();
+        const geo = loader.parse(buf);
+        applyGeometry(pane, geo, url);
+      } catch {
+        clearMesh(pane);
+        pane.emptyEl.style.display = "flex";
+        pane.emptyEl.textContent = `No STL generated:\n${url}\n(Drop a local .stl file to preview)`;
+      }
+    }
+
+    function updateMetrics(mode, taskId) {
+      const badge = document.getElementById(`${mode}Badge`);
+      const cells = document.querySelectorAll(`#${mode}Metrics .v`);
+      const report = state.reports[mode];
+      const task = report?.tasks?.find((t) => t.task_id === taskId);
+      if (!task) {
+        badge.className = "badge";
+        badge.textContent = "No data";
+        cells.forEach((c) => (c.textContent = "—"));
+        return;
+      }
+      const g = task.grade;
+      const m = g.metrics;
+      const u = task.usage;
+      badge.className = `badge ${g.passed ? "pass" : "fail"}`;
+      badge.textContent = g.passed ? "PASS" : "FAIL";
+      cells[0].textContent = `${m.is_watertight ? "Yes" : "No"} / ${m.body_count}`;
+      cells[1].textContent = m.sorted_bbox_mm.map((x) => x.toFixed(1)).join("×");
+      cells[2].textContent = `${m.volume_mm3.toFixed(0)} mm³ / ${task.tool_errors} err`;
+      cells[3].textContent = `${u.total_tokens} / $${u.estimated_cost_usd.toFixed(5)}`;
+    }
+
+    async function loadReports() {
+      for (const mode of MODES) {
+        try {
+          const res = await fetch(`../artifacts/${mode}/eval_report.json`);
+          if (res.ok) state.reports[mode] = await res.json();
+        } catch {
+          state.reports[mode] = null;
+        }
+      }
+    }
+
+    async function selectTask() {
+      const sel = document.getElementById("taskSelect");
+      const taskId = sel.value;
+      const partId = sel.options[sel.selectedIndex].dataset.part;
+      await Promise.all(
+        MODES.map((mode) => loadStlUrl(panes[mode], `../artifacts/${mode}/${partId}.stl`))
+      );
+      MODES.forEach((mode) => updateMetrics(mode, taskId));
+    }
+
+    function setupFileDrop(mode, inputId) {
+      const pane = panes[mode];
+      const input = document.getElementById(inputId);
+      input.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        applyGeometry(pane, loader.parse(buf), file.name);
+      });
+      pane.container.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        pane.container.classList.add("dragover");
+      });
+      pane.container.addEventListener("dragleave", () => pane.container.classList.remove("dragover"));
+      pane.container.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        pane.container.classList.remove("dragover");
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        applyGeometry(pane, loader.parse(buf), file.name);
+      });
+    }
+    MODES.forEach((m) => setupFileDrop(m, `${m}File`));
+
+    document.getElementById("taskSelect").addEventListener("change", selectTask);
+    document.getElementById("toggleWire").addEventListener("click", (e) => {
+      state.wireframe = !state.wireframe;
+      e.target.classList.toggle("active", state.wireframe);
+      Object.values(panes).forEach((p) => { if (p.mesh) p.mesh.material.wireframe = state.wireframe; });
+    });
+    document.getElementById("toggleBBox").addEventListener("click", (e) => {
+      state.showBBox = !state.showBBox;
+      e.target.classList.toggle("active", state.showBBox);
+      Object.values(panes).forEach((p) => { if (p.bboxHelper) p.bboxHelper.visible = state.showBBox; });
+    });
+    document.getElementById("toggleSync").addEventListener("click", (e) => {
+      state.syncOrbit = !state.syncOrbit;
+      e.target.classList.toggle("active", state.syncOrbit);
+    });
+    document.getElementById("resetCam").addEventListener("click", () => {
+      Object.values(panes).forEach((p) => {
+        if (!p.mesh) return;
+        const box = new THREE.Box3().setFromObject(p.mesh);
+        const size = box.getSize(new THREE.Vector3());
+        const m = Math.max(size.x, size.y, size.z, 20);
+        p.camera.position.set(m * 1.45, m * 1.15, m * 1.55);
+        p.controls.target.set(0, size.y / 2, 0);
+        p.controls.update();
+      });
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      Object.values(panes).forEach((p) => {
+        p.controls.update();
+        p.renderer.render(p.scene, p.camera);
+      });
+    }
+    animate();
+
+    await loadReports();
+    await selectTask();
+  </script>
+</body>
+</html>

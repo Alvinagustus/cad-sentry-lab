@@ -1,0 +1,1156 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-22T03:53:47.557458+00:00",
+    "run_tag": "20261222T035125Z-de60bb",
+    "mode": "v3",
+    "release": "cad-agent@v3-unmasked",
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+    "mcp_url": "http://127.0.0.1:8000/mcp",
+    "sentry_sdk_version": "3.1.0",
+    "selected_tasks": [
+      "t1_l_bracket",
+      "t2_pcb_enclosure",
+      "t3_cable_comb",
+      "t4_fan_adapter",
+      "t5_din_rail_clip"
+    ]
+  },
+  "aggregate": {
+    "tasks_total": 5,
+    "tasks_passed": 4,
+    "pass_rate_pct": 80.0,
+    "watertight_count": 5,
+    "single_body_count": 5,
+    "bbox_ok_count": 4,
+    "total_duration_s": 141.988,
+    "total_tool_calls": 37,
+    "total_tool_errors": 11,
+    "total_tool_timeouts": 0,
+    "total_tool_payload_chars": 23997,
+    "total_prompt_tokens": 330875,
+    "total_cached_tokens": 246784,
+    "cache_hit_pct": 74.59,
+    "total_completion_tokens": 35017,
+    "total_tokens": 365892,
+    "estimated_cost_usd": 0.13745681
+  },
+  "sentry_cost_hook": {
+    "span_count": 176,
+    "gen_ai_cost_spans": 44,
+    "tool_spans_with_payload": 37,
+    "max_tool_output_bytes": 786,
+    "total_usd_cost": 0.13745681,
+    "total_input_cost_usd": 0.0504546,
+    "total_cache_read_cost_usd": 0.00296141,
+    "total_output_cost_usd": 0.0840408,
+    "trace_ids": [
+      "171c353148ef4188b0bfb872b53848e4",
+      "20ead18b355a4bcbae83ec0506c99d8f",
+      "40fca77962ab49b180d6d4408bcc3fe1",
+      "60bd57e8e3ed4cfcae3819175a99b8ba",
+      "f91346fcdfa848c3a2923ead8753af8d"
+    ],
+    "sample_cost_span": {
+      "name": "chat deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "input_tokens": 2878,
+      "cache_read_tokens": 2560,
+      "output_tokens": 943,
+      "gen_ai.cost.input_tokens": 0.0001908,
+      "gen_ai.cost.cache_read.input_tokens": 3.072e-05,
+      "gen_ai.cost.output_tokens": 0.0022632,
+      "gen_ai.cost.total_tokens": 0.00248472
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "t1_l_bracket",
+      "part_id": "nema17_l_bracket",
+      "conversation_id": "v3-t1_l_bracket-20261222T035125Z-de60bb",
+      "mode": "v3",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 42.343,
+      "error": null,
+      "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+      "trace_ids": [
+        "40fca77962ab49b180d6d4408bcc3fe1"
+      ],
+      "llm_calls": 16,
+      "tool_calls": 16,
+      "compile_scad_calls": 16,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 12348,
+      "usage": {
+        "prompt_tokens": 162074,
+        "cached_tokens": 126976,
+        "cache_hit_pct": 78.34,
+        "completion_tokens": 13164,
+        "total_tokens": 175238,
+        "estimated_cost_usd": 0.05417611
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 0,
+          "finish_reason": "tool_calls",
+          "duration_s": 21.71,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        },
+        {
+          "turn": 2,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 0,
+          "finish_reason": "tool_calls",
+          "duration_s": 20.547,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1161.97,
+          "payload_chars": 772,
+          "input_bytes": 2840,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1050.62,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1177.78,
+          "payload_chars": 771,
+          "input_bytes": 2793,
+          "output_bytes": 771,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1132.0,\"fn_clamped\":false"
+        },
+        {
+          "turn": 1,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1147.82,
+          "payload_chars": 772,
+          "input_bytes": 2793,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1107.31,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 1,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1126.61,
+          "payload_chars": 772,
+          "input_bytes": 2793,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1086.48,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 1,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1096.05,
+          "payload_chars": 772,
+          "input_bytes": 2793,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1062.07,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 1,
+          "step": 6,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1155.36,
+          "payload_chars": 772,
+          "input_bytes": 2793,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1117.44,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 1,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1142.5,
+          "payload_chars": 772,
+          "input_bytes": 2793,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1106.49,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 1,
+          "step": 8,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1155.17,
+          "payload_chars": 772,
+          "input_bytes": 1995,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1119.31,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1088.85,
+          "payload_chars": 771,
+          "input_bytes": 2096,
+          "output_bytes": 771,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1053.8,\"fn_clamped\":false"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1036.72,
+          "payload_chars": 772,
+          "input_bytes": 2096,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1003.95,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1101.29,
+          "payload_chars": 771,
+          "input_bytes": 2096,
+          "output_bytes": 771,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1065.1,\"fn_clamped\":false"
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1067.98,
+          "payload_chars": 771,
+          "input_bytes": 2096,
+          "output_bytes": 771,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1033.0,\"fn_clamped\":false"
+        },
+        {
+          "turn": 2,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1070.8,
+          "payload_chars": 772,
+          "input_bytes": 2096,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1036.77,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 2,
+          "step": 6,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1055.59,
+          "payload_chars": 772,
+          "input_bytes": 2096,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1022.88,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 2,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1055.32,
+          "payload_chars": 772,
+          "input_bytes": 2096,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1021.31,\"fn_clamped\":fals"
+        },
+        {
+          "turn": 2,
+          "step": 8,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1039.14,
+          "payload_chars": 772,
+          "input_bytes": 2096,
+          "output_bytes": 772,
+          "trace_id": "40fca77962ab49b180d6d4408bcc3fe1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v3/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v3/nema17_l_bracket.stl\",\"compile_ms\":1004.22,\"fn_clamped\":fals"
+        }
+      ],
+      "target_bbox_mm": [
+        50,
+        50,
+        45
+      ],
+      "failure_mode": "Coplanar difference() holes & gusset seams causing non-watertight meshes",
+      "grade": {
+        "passed": false,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": false
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          45.0,
+          50.0,
+          50.0
+        ],
+        "actual_sorted_bbox_mm": [
+          7.5,
+          50.0,
+          66.0
+        ],
+        "bbox_deltas_mm": [
+          -37.5,
+          0.0,
+          16.0
+        ],
+        "max_bbox_error_mm": 37.5,
+        "failure_reasons": [
+          "Sorted bbox [7.5, 50.0, 66.0] mm differs from target [45.0, 50.0, 50.0] mm by [-37.5, 0.0, 16.0] mm (max error 37.5 mm > \u00b11.5 mm)."
+        ],
+        "metrics": {
+          "stl_path": "artifacts/v3/nema17_l_bracket.stl",
+          "exists": true,
+          "file_size_bytes": 112689,
+          "is_empty": false,
+          "vertex_count": 370,
+          "face_count": 744,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 11031.377,
+          "signed_volume_mm3": 11031.377,
+          "extents_mm": [
+            66.0,
+            50.0,
+            7.5
+          ],
+          "sorted_bbox_mm": [
+            7.5,
+            50.0,
+            66.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            66.0,
+            50.0,
+            7.5
+          ],
+          "euler_number": -2,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t2_pcb_enclosure",
+      "part_id": "esp32_case_bottom",
+      "conversation_id": "v3-t2_pcb_enclosure-20261222T035125Z-de60bb",
+      "mode": "v3",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 10.176,
+      "error": null,
+      "trace_id": "f91346fcdfa848c3a2923ead8753af8d",
+      "trace_ids": [
+        "f91346fcdfa848c3a2923ead8753af8d"
+      ],
+      "llm_calls": 5,
+      "tool_calls": 3,
+      "compile_scad_calls": 3,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 1,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 1942,
+      "usage": {
+        "prompt_tokens": 22914,
+        "cached_tokens": 16640,
+        "cache_hit_pct": 72.62,
+        "completion_tokens": 3750,
+        "total_tokens": 26664,
+        "estimated_cost_usd": 0.01296408
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "f91346fcdfa848c3a2923ead8753af8d",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 3.486,
+          "assistant_excerpt": "**Compiled successfully \u2014 `esp32_case_bottom`**\n\n**Key parametric dimensions (mm)**\n- Outer envelope: 76 \u00d7 46 \u00d7 22, base face on Z = 0, open top\n- Walls: 3.0 perimeter; floor: 3.0 \u2192 inner cavity 70 \u00d7 40 \u00d7 19\n- USB cutout: 12 (Y) \u00d7 7 (Z), centered at Y = 23, Z = 9, piercing the X = 0 wall fully (cutter extended \u00b10.5 past both faces)\n- Standoffs: 4\u00d7 OD 6.0, 6.0 tall above floor, at \u00b129 / \u00b115 (58 \u00d7 30 pattern centered on shell); blind M2.5 pilot \u00d82.2 \u00d7 5.0 deep from standoff top (floor left intact,"
+        },
+        {
+          "turn": 2,
+          "trace_id": "f91346fcdfa848c3a2923ead8753af8d",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 1,
+          "finish_reason": "stop",
+          "duration_s": 6.611,
+          "assistant_excerpt": "**Compiled successfully \u2014 `esp32_case_bottom` (v2)**\n\n**Key parametric dimensions (mm)**\n- Outer envelope: 76 \u00d7 46 \u00d7 22, base on Z = 0, open top; corner rounding R2.0 applied via 2D `offset()` so the bbox stays exactly 76 \u00d7 46\n- Walls 3.0 perimeter, floor 3.0 \u2192 cavity 70 \u00d7 40 \u00d7 19 (inner corners R = 2 \u2212 3 \u2192 clamped to square, i.e. sharp inner corners)\n- USB cutout: 14 (Y) \u00d7 8 (Z), centered at Y = 23, Z = 9, fully through the X = 0 wall (cutter overshoots \u00b10.5 both faces)\n- Standoffs: 4\u00d7 OD 6.0, "
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 608.23,
+          "payload_chars": 773,
+          "input_bytes": 1824,
+          "output_bytes": 773,
+          "trace_id": "f91346fcdfa848c3a2923ead8753af8d",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"esp32_case_bottom\",\"scad_path\":\"artifacts/v3/esp32_case_bottom.scad\",\"stl_path\":\"artifacts/v3/esp32_case_bottom.stl\",\"compile_ms\":576.5,\"fn_clamped\":fal"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 888.03,
+          "payload_chars": 392,
+          "input_bytes": 3157,
+          "output_bytes": 404,
+          "trace_id": "f91346fcdfa848c3a2923ead8753af8d",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'esp32_case_bottom' (bbox_sorted_mm=[22.0, 46.0, 76.0], volume_mm3=27412.917, body_count=1, is_watertight=False): Mesh is NOT watertight (non_manifold_edge_count=5, winding_consistent=True). Fix coplanar faces by exte"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 936.04,
+          "payload_chars": 777,
+          "input_bytes": 3627,
+          "output_bytes": 777,
+          "trace_id": "f91346fcdfa848c3a2923ead8753af8d",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"esp32_case_bottom\",\"scad_path\":\"artifacts/v3/esp32_case_bottom.scad\",\"stl_path\":\"artifacts/v3/esp32_case_bottom.stl\",\"compile_ms\":901.26,\"fn_clamped\":fa"
+        }
+      ],
+      "target_bbox_mm": [
+        76,
+        46,
+        22
+      ],
+      "failure_mode": "Floating internal standoffs (body_count > 1) & wall-thickness regressions on Turn 2",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          22.0,
+          46.0,
+          76.0
+        ],
+        "actual_sorted_bbox_mm": [
+          22.0,
+          46.0,
+          76.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v3/esp32_case_bottom.stl",
+          "exists": true,
+          "file_size_bytes": 109900,
+          "is_empty": false,
+          "vertex_count": 368,
+          "face_count": 732,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 25056.917,
+          "signed_volume_mm3": 25056.917,
+          "extents_mm": [
+            76.0,
+            46.0,
+            22.0
+          ],
+          "sorted_bbox_mm": [
+            22.0,
+            46.0,
+            76.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            76.0,
+            46.0,
+            22.0
+          ],
+          "euler_number": 2,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t3_cable_comb",
+      "part_id": "desk_cable_clip",
+      "conversation_id": "v3-t3_cable_comb-20261222T035125Z-de60bb",
+      "mode": "v3",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 27.27,
+      "error": null,
+      "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+      "trace_ids": [
+        "60bd57e8e3ed4cfcae3819175a99b8ba"
+      ],
+      "llm_calls": 6,
+      "tool_calls": 4,
+      "compile_scad_calls": 4,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 3078,
+      "usage": {
+        "prompt_tokens": 32291,
+        "cached_tokens": 22400,
+        "cache_hit_pct": 69.37,
+        "completion_tokens": 4417,
+        "total_tokens": 36708,
+        "estimated_cost_usd": 0.0168042
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+          "steps": 4,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 18.531,
+          "assistant_excerpt": "The part compiled successfully with the correct orientation.\n\n**Key parametric dimensions**\n- Envelope: 80 (X) \u00d7 28 (Y) \u00d7 20 (Z) mm, resting on Z=0\n- 5 slots, 16 mm pitch, centered at x = 8, 24, 40, 56, 72\n- Slot opening 5.5 mm flaring via R3.0 blend fillets into a \u00d87.5 mm circular pocket at Z=11\n- Walls: 4 mm sides/floor/back; outer vertical corners R6.0; top edges R3.0\n- C-channel open at +Y (front) and +Z (top)\n\n**Bounding box / manifold status**\n- Sorted bbox: 20 \u00d7 28 \u00d7 80 mm \u2192 exact 80 \u00d7 28"
+        },
+        {
+          "turn": 2,
+          "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 8.669,
+          "assistant_excerpt": "The refined part compiled successfully.\n\n**Key parametric dimensions**\n- Envelope preserved: 80 (X) \u00d7 28 (Y) \u00d7 20 (Z) mm, resting on Z=0\n- Smoother outer edges: vertical corners R8.0 (was R6.0), top edges R4.0 (was R3.0)\n- 5 slots at 16 mm pitch; 5.5 mm opening \u2192 R3.0 blend fillets \u2192 \u00d87.5 mm pocket at Z=11\n- Lead-in chamfer at each slot top: 1.5 mm tall, +1.2 mm per side\n- 2\u00d7 M4 countersunk holes on underside at x = 10 and 70, y = 14: through \u00d84.4 mm, recess \u00d88.5 mm \u00d7 2.5 mm deep\n\n**Bounding box"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3941.44,
+          "payload_chars": 768,
+          "input_bytes": 2955,
+          "output_bytes": 768,
+          "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v3/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v3/desk_cable_clip.stl\",\"compile_ms\":3915.2,\"fn_clamped\":false,\"m"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3915.95,
+          "payload_chars": 769,
+          "input_bytes": 2278,
+          "output_bytes": 769,
+          "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v3/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v3/desk_cable_clip.stl\",\"compile_ms\":3891.22,\"fn_clamped\":false,\""
+        },
+        {
+          "turn": 1,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3856.79,
+          "payload_chars": 769,
+          "input_bytes": 2218,
+          "output_bytes": 769,
+          "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v3/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v3/desk_cable_clip.stl\",\"compile_ms\":3834.29,\"fn_clamped\":false,\""
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 5474.82,
+          "payload_chars": 772,
+          "input_bytes": 3081,
+          "output_bytes": 772,
+          "trace_id": "60bd57e8e3ed4cfcae3819175a99b8ba",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v3/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v3/desk_cable_clip.stl\",\"compile_ms\":5434.94,\"fn_clamped\":false,\""
+        }
+      ],
+      "target_bbox_mm": [
+        80,
+        28,
+        20
+      ],
+      "failure_mode": "$fn=128 + minkowski() triggering 30-60s CGAL CPU stalls in openscad.compile",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          20.0,
+          28.0,
+          80.0
+        ],
+        "actual_sorted_bbox_mm": [
+          20.0,
+          28.0,
+          80.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v3/desk_cable_clip.stl",
+          "exists": true,
+          "file_size_bytes": 160765,
+          "is_empty": false,
+          "vertex_count": 506,
+          "face_count": 1016,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 15340.299,
+          "signed_volume_mm3": 15340.299,
+          "extents_mm": [
+            80.0,
+            28.0,
+            20.0
+          ],
+          "sorted_bbox_mm": [
+            20.0,
+            28.0,
+            80.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            80.0,
+            28.0,
+            20.0
+          ],
+          "euler_number": -2,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t4_fan_adapter",
+      "part_id": "fan_40_to_60_duct",
+      "conversation_id": "v3-t4_fan_adapter-20261222T035125Z-de60bb",
+      "mode": "v3",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 50.272,
+      "error": null,
+      "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+      "trace_ids": [
+        "20ead18b355a4bcbae83ec0506c99d8f"
+      ],
+      "llm_calls": 11,
+      "tool_calls": 10,
+      "compile_scad_calls": 10,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 8,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 4385,
+      "usage": {
+        "prompt_tokens": 81193,
+        "cached_tokens": 56704,
+        "cache_hit_pct": 69.84,
+        "completion_tokens": 9160,
+        "total_tokens": 90353,
+        "estimated_cost_usd": 0.03735785
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 1,
+          "finish_reason": "stop",
+          "duration_s": 12.234,
+          "assistant_excerpt": "Compiled successfully \u2014 single watertight solid.\n\n**Key parametric dimensions**\n- Envelope: 60 \u00d7 60 \u00d7 30 mm, base flat on Z=0 (bounds \u221230..30, \u221230..30, 0..30)\n- Bottom flange (Z 0\u20135): 60\u00d760 rounded square, R6 corners, \u00d856 bore, 4\u00d7 \u00d84.4 M4 holes on 50\u00d750 pitch\n- Top flange (Z 25\u201330): 40\u00d740 rounded square, R5 corners, \u00d837 bore, 4\u00d7 \u00d83.4 M3 holes on 32\u00d732 pitch\n- Duct: outer loft \u00d858\u2192\u00d839, inner loft \u00d856\u2192\u00d837, wall \u22652.5 mm, overlapping both flanges by 1 mm\n\n**Verification**\n- `is_watertight: true`, `b"
+        },
+        {
+          "turn": 2,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 7,
+          "finish_reason": "tool_calls",
+          "duration_s": 37.968,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3812.56,
+          "payload_chars": 352,
+          "input_bytes": 2946,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=10116.402, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3973.46,
+          "payload_chars": 783,
+          "input_bytes": 2557,
+          "output_bytes": 783,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v3/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v3/fan_40_to_60_duct.stl\",\"compile_ms\":3891.5,\"fn_clamped\":fa"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3331.1,
+          "payload_chars": 352,
+          "input_bytes": 2281,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3135.19,
+          "payload_chars": 352,
+          "input_bytes": 1912,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3190.02,
+          "payload_chars": 352,
+          "input_bytes": 1925,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3150.91,
+          "payload_chars": 352,
+          "input_bytes": 1925,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3242.47,
+          "payload_chars": 352,
+          "input_bytes": 1925,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 6,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3240.52,
+          "payload_chars": 352,
+          "input_bytes": 1925,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 3222.64,
+          "payload_chars": 352,
+          "input_bytes": 1925,
+          "output_bytes": 364,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'fan_40_to_60_duct' (bbox_sorted_mm=[30.0, 60.0, 60.0], volume_mm3=11195.364, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penet"
+        },
+        {
+          "turn": 2,
+          "step": 8,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3977.42,
+          "payload_chars": 786,
+          "input_bytes": 2228,
+          "output_bytes": 786,
+          "trace_id": "20ead18b355a4bcbae83ec0506c99d8f",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v3/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v3/fan_40_to_60_duct.stl\",\"compile_ms\":3898.32,\"fn_clamped\":f"
+        }
+      ],
+      "target_bbox_mm": [
+        60,
+        60,
+        30
+      ],
+      "failure_mode": "Lofted hull() / difference() sealing the inner airway or creating zero-thickness faces",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          30.0,
+          60.0,
+          60.0
+        ],
+        "actual_sorted_bbox_mm": [
+          30.0,
+          60.0,
+          60.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v3/fan_40_to_60_duct.stl",
+          "exists": true,
+          "file_size_bytes": 474081,
+          "is_empty": false,
+          "vertex_count": 1456,
+          "face_count": 2944,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 10654.483,
+          "signed_volume_mm3": 10654.483,
+          "extents_mm": [
+            60.0,
+            60.0,
+            30.0
+          ],
+          "sorted_bbox_mm": [
+            30.0,
+            60.0,
+            60.0
+          ],
+          "bounds_min_mm": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            30.0,
+            30.0,
+            30.0
+          ],
+          "euler_number": -16,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t5_din_rail_clip",
+      "part_id": "din_mount_plate",
+      "conversation_id": "v3-t5_din_rail_clip-20261222T035125Z-de60bb",
+      "mode": "v3",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 11.927,
+      "error": null,
+      "trace_id": "171c353148ef4188b0bfb872b53848e4",
+      "trace_ids": [
+        "171c353148ef4188b0bfb872b53848e4"
+      ],
+      "llm_calls": 6,
+      "tool_calls": 4,
+      "compile_scad_calls": 4,
+      "inspect_mesh_calls": 0,
+      "tool_errors": 2,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 2244,
+      "usage": {
+        "prompt_tokens": 32403,
+        "cached_tokens": 24064,
+        "cache_hit_pct": 74.26,
+        "completion_tokens": 4526,
+        "total_tokens": 36929,
+        "estimated_cost_usd": 0.01615457
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "171c353148ef4188b0bfb872b53848e4",
+          "steps": 4,
+          "tool_calls": 3,
+          "tool_errors": 2,
+          "finish_reason": "stop",
+          "duration_s": 8.329,
+          "assistant_excerpt": "Compiled successfully.\n\n**Key parametric dimensions**\n- Plate: 48 \u00d7 42 \u00d7 4 mm (Z = 0..4), centered on XY origin\n- Device holes: 4\u00d7 M3 clearance d = 3.4 mm on 36 \u00d7 28 mm grid\n- DIN rail: 35 mm top-hat, inner jaw span 35.2 mm (Y = \u00b117.6), lip clearance 1.4 mm, total height 14 mm\n- Upper rigid hook (+Y) and lower spring latch (\u2212Y): 2.5 mm walls, 2.5 mm inward lips at Z = 12..14\n- Central stiffening web (Z = 4..7) with open rail channel above\n\n**Bounding box / manifold status**\n- Sorted bbox: 14.0 \u00d7"
+        },
+        {
+          "turn": 2,
+          "trace_id": "171c353148ef4188b0bfb872b53848e4",
+          "steps": 2,
+          "tool_calls": 1,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 3.532,
+          "assistant_excerpt": "Refinement compiled successfully.\n\n**Key parametric dimensions**\n- Plate: 48 \u00d7 42 \u00d7 4 mm (Z = 0..4), centered on XY origin\n- Device holes: 4\u00d7 M3 clearance d = 3.4 mm on 36 \u00d7 28 mm grid, fully through\n- DIN rail: 35 mm top-hat, inner jaw span 35.2 mm (Y = \u00b117.6), lip clearance 1.4 mm, height 14 mm\n- Upper hook: 2.5 mm wall + **new 5.0 mm-wide root shoulder** (Z = 4..8) for stiffness\n- Lower latch: 2.5 mm spring arm + **new 6.0 \u00d7 3.0 mm pry tab slot** (Z = 5..8) through the arm\n- Central web (Z = "
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 509.03,
+          "payload_chars": 350,
+          "input_bytes": 3388,
+          "output_bytes": 362,
+          "trace_id": "171c353148ef4188b0bfb872b53848e4",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'din_mount_plate' (bbox_sorted_mm=[14.0, 62.6, 72.0], volume_mm3=17994.742, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penetra"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "compile_scad",
+          "is_error": true,
+          "is_timeout": false,
+          "latency_ms": 565.52,
+          "payload_chars": 350,
+          "input_bytes": 2378,
+          "output_bytes": 362,
+          "trace_id": "171c353148ef4188b0bfb872b53848e4",
+          "excerpt": "Error executing tool compile_scad: CSG verification failed for 'din_mount_plate' (bbox_sorted_mm=[14.0, 62.1, 72.0], volume_mm3=15903.142, body_count=2, is_watertight=True): Expected 1 connected solid body, found 2. Ensure all bosses, ribs, standoffs, gussets, and latches penetra"
+        },
+        {
+          "turn": 1,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 574.94,
+          "payload_chars": 772,
+          "input_bytes": 1893,
+          "output_bytes": 772,
+          "trace_id": "171c353148ef4188b0bfb872b53848e4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v3/din_mount_plate.scad\",\"stl_path\":\"artifacts/v3/din_mount_plate.stl\",\"compile_ms\":524.69,\"fn_clamped\":false,\"m"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 705.81,
+          "payload_chars": 772,
+          "input_bytes": 2655,
+          "output_bytes": 772,
+          "trace_id": "171c353148ef4188b0bfb872b53848e4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v3/din_mount_plate.scad\",\"stl_path\":\"artifacts/v3/din_mount_plate.stl\",\"compile_ms\":671.44,\"fn_clamped\":false,\"m"
+        }
+      ],
+      "target_bbox_mm": [
+        48,
+        42,
+        14
+      ],
+      "failure_mode": "Disconnected latch geometry & verbose inspect_mesh vertex dumps snowballing tokens",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          14.0,
+          42.0,
+          48.0
+        ],
+        "actual_sorted_bbox_mm": [
+          14.0,
+          42.0,
+          48.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v3/din_mount_plate.stl",
+          "exists": true,
+          "file_size_bytes": 95794,
+          "is_empty": false,
+          "vertex_count": 304,
+          "face_count": 608,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 15229.421,
+          "signed_volume_mm3": 15229.421,
+          "extents_mm": [
+            48.0,
+            42.0,
+            14.0
+          ],
+          "sorted_bbox_mm": [
+            14.0,
+            42.0,
+            48.0
+          ],
+          "bounds_min_mm": [
+            -24.0,
+            -21.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            24.0,
+            21.0,
+            14.0
+          ],
+          "euler_number": 0,
+          "non_manifold_edge_count": 0
+        }
+      }
+    }
+  ]
+}

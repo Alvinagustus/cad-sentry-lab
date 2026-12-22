@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-12-22T03:43:30.203781+00:00",
+    "run_tag": "20261222T034124Z-7cab61",
+    "mode": "v1",
+    "release": "cad-agent@v1-baseline",
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+    "mcp_url": "http://127.0.0.1:8000/mcp",
+    "sentry_sdk_version": "3.1.0",
+    "selected_tasks": [
+      "t1_l_bracket",
+      "t2_pcb_enclosure",
+      "t3_cable_comb",
+      "t4_fan_adapter",
+      "t5_din_rail_clip"
+    ]
+  },
+  "aggregate": {
+    "tasks_total": 5,
+    "tasks_passed": 5,
+    "pass_rate_pct": 100.0,
+    "watertight_count": 5,
+    "single_body_count": 5,
+    "bbox_ok_count": 5,
+    "total_duration_s": 125.146,
+    "total_tool_calls": 40,
+    "total_tool_errors": 0,
+    "total_tool_timeouts": 0,
+    "total_tool_payload_chars": 310294,
+    "total_prompt_tokens": 1212378,
+    "total_cached_tokens": 0,
+    "cache_hit_pct": 0.0,
+    "total_completion_tokens": 24360,
+    "total_tokens": 1236738,
+    "estimated_cost_usd": 0.7858908
+  },
+  "sentry_cost_hook": {
+    "span_count": 188,
+    "gen_ai_cost_spans": 47,
+    "tool_spans_with_payload": 40,
+    "max_tool_output_bytes": 17742,
+    "total_usd_cost": 0.7858908,
+    "total_input_cost_usd": 0.7274268,
+    "total_cache_read_cost_usd": 0.0,
+    "total_output_cost_usd": 0.058464,
+    "trace_ids": [
+      "1daaa8f69f1c4b46b7eae0181d5a7911",
+      "37366c83504b4140bd640ac43c5c4c92",
+      "a376292433a84bd9a746be9891de1af4",
+      "b6d37ac0e3414073bebdebb14a90baa1",
+      "c33c8ba6ec204b0f902ed0afc4ae9773"
+    ],
+    "sample_cost_span": {
+      "name": "chat deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "input_tokens": 2845,
+      "cache_read_tokens": 0,
+      "output_tokens": 709,
+      "gen_ai.cost.input_tokens": 0.001707,
+      "gen_ai.cost.cache_read.input_tokens": 0.0,
+      "gen_ai.cost.output_tokens": 0.0017016,
+      "gen_ai.cost.total_tokens": 0.0034086
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "t1_l_bracket",
+      "part_id": "nema17_l_bracket",
+      "conversation_id": "v1-t1_l_bracket-20261222T034124Z-7cab61",
+      "mode": "v1",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 27.821,
+      "error": null,
+      "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+      "trace_ids": [
+        "37366c83504b4140bd640ac43c5c4c92"
+      ],
+      "llm_calls": 11,
+      "tool_calls": 10,
+      "compile_scad_calls": 5,
+      "inspect_mesh_calls": 5,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 82517,
+      "usage": {
+        "prompt_tokens": 292336,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 4787,
+        "total_tokens": 297123,
+        "estimated_cost_usd": 0.1868904
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 5.352,
+          "assistant_excerpt": "The bracket compiled and verified successfully.\n\n**Key parametric dimensions**\n- Envelope: 50 (X) \u00d7 50 (Y) \u00d7 45 (Z) mm, resting on Z=0\n- Base plate: X[0,50] \u00d7 Y[0,50] \u00d7 Z[0,4], 4 mm thick\n- Faceplate: X[0,50] \u00d7 Y[0,4] \u00d7 Z[0,45], 4 mm thick\n- Pilot bore: \u00d823 mm at (X=25, Z=23), through Y\n- 4\u00d7 M3 clearance \u00d83.4 mm on 31\u00d731 mm pitch (\u00b115.5 mm from center)\n- 2\u00d7 M4 slots: 4.5 mm wide \u00d7 12 mm long, at X=10 and X=40, centered Y=30\n\n**Verification status**\n- Watertight: yes; winding consistent: yes; bod"
+        },
+        {
+          "turn": 2,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 0,
+          "finish_reason": "tool_calls",
+          "duration_s": 22.37,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1330.83,
+          "payload_chars": 662,
+          "input_bytes": 2031,
+          "output_bytes": 662,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v1/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"compile_ms\":1244.79,\"stl_bytes\":21538"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 81.81,
+          "payload_chars": 15874,
+          "input_bytes": 31,
+          "output_bytes": 15874,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"part_id\":\"nema17_l_bracket\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"exists\":true,\"file_size_bytes\":215380,\"is_empty\":false,\"vertex_count\":692,\"face_count\":1408,\"is_watertight\":true,\"is_winding_con"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1316.12,
+          "payload_chars": 662,
+          "input_bytes": 2704,
+          "output_bytes": 662,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v1/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"compile_ms\":1304.17,\"stl_bytes\":21702"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 75.2,
+          "payload_chars": 15812,
+          "input_bytes": 31,
+          "output_bytes": 15812,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"part_id\":\"nema17_l_bracket\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"exists\":true,\"file_size_bytes\":217021,\"is_empty\":false,\"vertex_count\":698,\"face_count\":1420,\"is_watertight\":true,\"is_winding_con"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1362.74,
+          "payload_chars": 662,
+          "input_bytes": 2681,
+          "output_bytes": 662,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v1/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"compile_ms\":1352.04,\"stl_bytes\":21702"
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 62.2,
+          "payload_chars": 15815,
+          "input_bytes": 31,
+          "output_bytes": 15815,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"part_id\":\"nema17_l_bracket\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"exists\":true,\"file_size_bytes\":217021,\"is_empty\":false,\"vertex_count\":698,\"face_count\":1420,\"is_watertight\":true,\"is_winding_con"
+        },
+        {
+          "turn": 2,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1352.91,
+          "payload_chars": 662,
+          "input_bytes": 2374,
+          "output_bytes": 662,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v1/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"compile_ms\":1341.33,\"stl_bytes\":21754"
+        },
+        {
+          "turn": 2,
+          "step": 6,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 62.38,
+          "payload_chars": 15855,
+          "input_bytes": 31,
+          "output_bytes": 15855,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"part_id\":\"nema17_l_bracket\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"exists\":true,\"file_size_bytes\":217542,\"is_empty\":false,\"vertex_count\":704,\"face_count\":1424,\"is_watertight\":true,\"is_winding_con"
+        },
+        {
+          "turn": 2,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1255.05,
+          "payload_chars": 662,
+          "input_bytes": 2391,
+          "output_bytes": 662,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"nema17_l_bracket\",\"scad_path\":\"artifacts/v1/nema17_l_bracket.scad\",\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"compile_ms\":1243.43,\"stl_bytes\":21847"
+        },
+        {
+          "turn": 2,
+          "step": 8,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 57.51,
+          "payload_chars": 15851,
+          "input_bytes": 31,
+          "output_bytes": 15851,
+          "trace_id": "37366c83504b4140bd640ac43c5c4c92",
+          "excerpt": "{\"part_id\":\"nema17_l_bracket\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/nema17_l_bracket.stl\",\"exists\":true,\"file_size_bytes\":218471,\"is_empty\":false,\"vertex_count\":704,\"face_count\":1432,\"is_watertight\":true,\"is_winding_con"
+        }
+      ],
+      "target_bbox_mm": [
+        50,
+        50,
+        45
+      ],
+      "failure_mode": "Coplanar difference() holes & gusset seams causing non-watertight meshes",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          45.0,
+          50.0,
+          50.0
+        ],
+        "actual_sorted_bbox_mm": [
+          45.0,
+          50.0,
+          50.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v1/nema17_l_bracket.stl",
+          "exists": true,
+          "file_size_bytes": 218471,
+          "is_empty": false,
+          "vertex_count": 704,
+          "face_count": 1432,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 18386.115,
+          "signed_volume_mm3": 18386.115,
+          "extents_mm": [
+            50.0,
+            50.0,
+            45.0
+          ],
+          "sorted_bbox_mm": [
+            45.0,
+            50.0,
+            50.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            50.0,
+            50.0,
+            45.0
+          ],
+          "euler_number": -12,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t2_pcb_enclosure",
+      "part_id": "esp32_case_bottom",
+      "conversation_id": "v1-t2_pcb_enclosure-20261222T034124Z-7cab61",
+      "mode": "v1",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 10.144,
+      "error": null,
+      "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+      "trace_ids": [
+        "1daaa8f69f1c4b46b7eae0181d5a7911"
+      ],
+      "llm_calls": 6,
+      "tool_calls": 4,
+      "compile_scad_calls": 2,
+      "inspect_mesh_calls": 2,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 31391,
+      "usage": {
+        "prompt_tokens": 76891,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 2593,
+        "total_tokens": 79484,
+        "estimated_cost_usd": 0.0523578
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 4.483,
+          "assistant_excerpt": "The bottom shell compiled and verified successfully.\n\n**Key parametric dimensions:**\n- Outer envelope: 76 \u00d7 46 \u00d7 22 mm (walls 3 mm, floor 3 mm), open top cavity\n- USB cutout: 12 mm (Y) \u00d7 7 mm (Z), centered on Y, centered at Z=9, through the X=0 wall\n- Standoffs: 4\u00d7 OD 6 mm, 6 mm tall above floor, on a 58 \u00d7 30 mm rectangle centered in the shell; M2.5 blind pilot holes d=2.2 mm, 5 mm deep\n\n**Verification status:**\n- Bounding box: exactly 76.0 \u00d7 46.0 \u00d7 22.0 mm, min at (0,0,0) \u2014 matches target\n- Wat"
+        },
+        {
+          "turn": 2,
+          "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 5.591,
+          "assistant_excerpt": "The refined shell compiled and verified successfully.\n\n**Key parametric dimensions:**\n- Outer envelope: 76 \u00d7 46 \u00d7 22 mm, 2 mm outer corner rounding (via 2D `offset`/hull profile extruded \u2014 stays within the exact bounding box)\n- Walls 3 mm, floor 3 mm, open top cavity with rounded inner corners\n- USB cutout: 14 mm (Y) \u00d7 8 mm (Z), centered on Y, centered at Z=9, through the X=0 wall\n- Standoffs: 4\u00d7 OD 6 mm, 6 mm tall, on a 58 \u00d7 30 mm rectangle; M2.5 blind pilot holes d=2.2 mm, 5 mm deep\n- Ribs: 4\u00d7"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 763.52,
+          "payload_chars": 663,
+          "input_bytes": 1753,
+          "output_bytes": 663,
+          "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"esp32_case_bottom\",\"scad_path\":\"artifacts/v1/esp32_case_bottom.scad\",\"stl_path\":\"artifacts/v1/esp32_case_bottom.stl\",\"compile_ms\":750.95,\"stl_bytes\":104"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 55.02,
+          "payload_chars": 14487,
+          "input_bytes": 32,
+          "output_bytes": 14487,
+          "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+          "excerpt": "{\"part_id\":\"esp32_case_bottom\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/esp32_case_bottom.stl\",\"exists\":true,\"file_size_bytes\":104783,\"is_empty\":false,\"vertex_count\":344,\"face_count\":688,\"is_watertight\":true,\"is_winding_co"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 1036.94,
+          "payload_chars": 666,
+          "input_bytes": 3275,
+          "output_bytes": 666,
+          "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"esp32_case_bottom\",\"scad_path\":\"artifacts/v1/esp32_case_bottom.scad\",\"stl_path\":\"artifacts/v1/esp32_case_bottom.stl\",\"compile_ms\":1024.44,\"stl_bytes\":15"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 49.34,
+          "payload_chars": 15575,
+          "input_bytes": 32,
+          "output_bytes": 15575,
+          "trace_id": "1daaa8f69f1c4b46b7eae0181d5a7911",
+          "excerpt": "{\"part_id\":\"esp32_case_bottom\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/esp32_case_bottom.stl\",\"exists\":true,\"file_size_bytes\":151541,\"is_empty\":false,\"vertex_count\":506,\"face_count\":1012,\"is_watertight\":true,\"is_winding_c"
+        }
+      ],
+      "target_bbox_mm": [
+        76,
+        46,
+        22
+      ],
+      "failure_mode": "Floating internal standoffs (body_count > 1) & wall-thickness regressions on Turn 2",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          22.0,
+          46.0,
+          76.0
+        ],
+        "actual_sorted_bbox_mm": [
+          22.0,
+          46.0,
+          76.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v1/esp32_case_bottom.stl",
+          "exists": true,
+          "file_size_bytes": 151541,
+          "is_empty": false,
+          "vertex_count": 506,
+          "face_count": 1012,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 25321.26,
+          "signed_volume_mm3": 25321.26,
+          "extents_mm": [
+            76.0,
+            46.0,
+            22.0
+          ],
+          "sorted_bbox_mm": [
+            22.0,
+            46.0,
+            76.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            76.0,
+            46.0,
+            22.0
+          ],
+          "euler_number": 0,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t3_cable_comb",
+      "part_id": "desk_cable_clip",
+      "conversation_id": "v1-t3_cable_comb-20261222T034124Z-7cab61",
+      "mode": "v1",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 22.512,
+      "error": null,
+      "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+      "trace_ids": [
+        "b6d37ac0e3414073bebdebb14a90baa1"
+      ],
+      "llm_calls": 8,
+      "tool_calls": 6,
+      "compile_scad_calls": 3,
+      "inspect_mesh_calls": 3,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 54591,
+      "usage": {
+        "prompt_tokens": 155598,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 3945,
+        "total_tokens": 159543,
+        "estimated_cost_usd": 0.1028268
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 6.063,
+          "assistant_excerpt": "The mesh compiled and verified cleanly. Here's the summary:\n\n**Key parametric dimensions**\n- Outer envelope: 80 \u00d7 28 \u00d7 20 mm (X \u00d7 Y \u00d7 Z), resting flat on Z=0\n- 5 top-entry slots, 15 mm pitch, 10 mm end margins, evenly spaced across the 80 mm width\n- Each slot: 5.5 mm narrow opening widening into a 7.5 mm circular cable pocket (center at Z=9 mm)\n- Outer vertical corner radius 6 mm, top edge rounding 4 mm for jacket-safe curvature\n- Slot profile built as a `hull()` of the pocket circle + opening r"
+        },
+        {
+          "turn": 2,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "steps": 5,
+          "tool_calls": 4,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 16.381,
+          "assistant_excerpt": "The refined model now verifies correctly.\n\n**Key parametric dimensions**\n- Outer envelope: 80 \u00d7 28 \u00d7 20 mm (X \u00d7 Y \u00d7 Z), resting flat on Z=0\n- Smoother edges: XY corner radius 8 mm, top edge rounding 5 mm (up from 6/4)\n- 5 top-entry slots, 15 mm pitch, 10 mm end margins; 5.5 mm opening \u2192 7.5 mm circular pocket (center Z=9 mm)\n- Lead-in chamfer 1.2 mm at each slot top for smooth cable entry\n- 2\u00d7 countersunk M4 holes at X = \u00b130 mm, Y = 0: through-hole d=4.4 mm, recess d=8.5 mm \u00d7 2.5 mm deep, cut fr"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 935.32,
+          "payload_chars": 658,
+          "input_bytes": 3126,
+          "output_bytes": 658,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v1/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v1/desk_cable_clip.stl\",\"compile_ms\":919.76,\"stl_bytes\":164648,\"o"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 50.95,
+          "payload_chars": 17405,
+          "input_bytes": 30,
+          "output_bytes": 17405,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "excerpt": "{\"part_id\":\"desk_cable_clip\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/desk_cable_clip.stl\",\"exists\":true,\"file_size_bytes\":164648,\"is_empty\":false,\"vertex_count\":494,\"face_count\":984,\"is_watertight\":true,\"is_winding_consis"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3672.98,
+          "payload_chars": 659,
+          "input_bytes": 3137,
+          "output_bytes": 659,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v1/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v1/desk_cable_clip.stl\",\"compile_ms\":3660.71,\"stl_bytes\":367321,\""
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 80.57,
+          "payload_chars": 17468,
+          "input_bytes": 30,
+          "output_bytes": 17468,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "excerpt": "{\"part_id\":\"desk_cable_clip\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/desk_cable_clip.stl\",\"exists\":true,\"file_size_bytes\":367321,\"is_empty\":false,\"vertex_count\":1074,\"face_count\":2152,\"is_watertight\":true,\"is_winding_cons"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 2816.5,
+          "payload_chars": 659,
+          "input_bytes": 2565,
+          "output_bytes": 659,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"desk_cable_clip\",\"scad_path\":\"artifacts/v1/desk_cable_clip.scad\",\"stl_path\":\"artifacts/v1/desk_cable_clip.stl\",\"compile_ms\":2803.44,\"stl_bytes\":319590,\""
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 75.26,
+          "payload_chars": 17742,
+          "input_bytes": 30,
+          "output_bytes": 17742,
+          "trace_id": "b6d37ac0e3414073bebdebb14a90baa1",
+          "excerpt": "{\"part_id\":\"desk_cable_clip\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/desk_cable_clip.stl\",\"exists\":true,\"file_size_bytes\":319590,\"is_empty\":false,\"vertex_count\":926,\"face_count\":1856,\"is_watertight\":true,\"is_winding_consi"
+        }
+      ],
+      "target_bbox_mm": [
+        80,
+        28,
+        20
+      ],
+      "failure_mode": "$fn=128 + minkowski() triggering 30-60s CGAL CPU stalls in openscad.compile",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          20.0,
+          28.0,
+          80.0
+        ],
+        "actual_sorted_bbox_mm": [
+          20.01,
+          28.0,
+          80.0
+        ],
+        "bbox_deltas_mm": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.01,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v1/desk_cable_clip.stl",
+          "exists": true,
+          "file_size_bytes": 319590,
+          "is_empty": false,
+          "vertex_count": 926,
+          "face_count": 1856,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 27207.492,
+          "signed_volume_mm3": 27207.492,
+          "extents_mm": [
+            80.0,
+            28.0,
+            20.01
+          ],
+          "sorted_bbox_mm": [
+            20.01,
+            28.0,
+            80.0
+          ],
+          "bounds_min_mm": [
+            -40.0,
+            -14.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            40.0,
+            14.0,
+            20.01
+          ],
+          "euler_number": -2,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t4_fan_adapter",
+      "part_id": "fan_40_to_60_duct",
+      "conversation_id": "v1-t4_fan_adapter-20261222T034124Z-7cab61",
+      "mode": "v1",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 17.692,
+      "error": null,
+      "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+      "trace_ids": [
+        "c33c8ba6ec204b0f902ed0afc4ae9773"
+      ],
+      "llm_calls": 6,
+      "tool_calls": 4,
+      "compile_scad_calls": 2,
+      "inspect_mesh_calls": 2,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 35264,
+      "usage": {
+        "prompt_tokens": 83157,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 2680,
+        "total_tokens": 85837,
+        "estimated_cost_usd": 0.0563262
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 8.23,
+          "assistant_excerpt": "The duct compiled and verified successfully.\n\n**Key parametric dimensions**\n- Envelope: 60 \u00d7 60 \u00d7 30 mm, resting on Z=0 (bounds \u221230..30, \u221230..30, 0..30)\n- Bottom flange (Z 0\u20135): 60\u00d760 rounded square (R6), 56 mm circular airway, 4\u00d7 M4 holes (d=4.4) on 50\u00d750 pitch\n- Top flange (Z 25\u201330): 40\u00d740 rounded square (R4), 37 mm circular airway, 4\u00d7 M3 holes (d=3.4) on 32\u00d732 pitch\n- Loft: hulled rounded-square outer shell (Z 5\u201325) with a hulled circular inner duct (56\u219237 mm), giving \u22652.5 mm wall throughout\n"
+        },
+        {
+          "turn": 2,
+          "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+          "steps": 3,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "finish_reason": "stop",
+          "duration_s": 9.385,
+          "assistant_excerpt": "The updated duct compiled and verified successfully.\n\n**Key parametric dimensions**\n- Envelope: 60 \u00d7 60 \u00d7 30 mm, resting on Z=0 (bounds \u221230..30, \u221230..30, 0..30)\n- Bottom flange (Z 0\u20135): 60\u00d760 rounded square (R6), 56 mm airway, 4\u00d7 M4 (d=4.4) on 50\u00d750 pitch\n- Top flange (Z 25\u201330): 40\u00d740 rounded square (R4), 37 mm airway, 4\u00d7 M3 (d=3.4) on 32\u00d732 pitch\n- Inner airway: single continuous hulled cone from 56 mm (Z=0) to 37 mm (Z=30) \u2014 fully open, no internal step or obstruction\n- Flange edge lips: 3 mm "
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 3856.37,
+          "payload_chars": 665,
+          "input_bytes": 2762,
+          "output_bytes": 665,
+          "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v1/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v1/fan_40_to_60_duct.stl\",\"compile_ms\":3844.32,\"stl_bytes\":41"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 246.39,
+          "payload_chars": 16965,
+          "input_bytes": 32,
+          "output_bytes": 16965,
+          "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+          "excerpt": "{\"part_id\":\"fan_40_to_60_duct\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/fan_40_to_60_duct.stl\",\"exists\":true,\"file_size_bytes\":413770,\"is_empty\":false,\"vertex_count\":1264,\"face_count\":2528,\"is_watertight\":true,\"is_winding_"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 4359.17,
+          "payload_chars": 665,
+          "input_bytes": 2872,
+          "output_bytes": 665,
+          "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"fan_40_to_60_duct\",\"scad_path\":\"artifacts/v1/fan_40_to_60_duct.scad\",\"stl_path\":\"artifacts/v1/fan_40_to_60_duct.stl\",\"compile_ms\":4347.41,\"stl_bytes\":40"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 93.08,
+          "payload_chars": 16969,
+          "input_bytes": 32,
+          "output_bytes": 16969,
+          "trace_id": "c33c8ba6ec204b0f902ed0afc4ae9773",
+          "excerpt": "{\"part_id\":\"fan_40_to_60_duct\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/fan_40_to_60_duct.stl\",\"exists\":true,\"file_size_bytes\":409376,\"is_empty\":false,\"vertex_count\":1244,\"face_count\":2504,\"is_watertight\":true,\"is_winding_"
+        }
+      ],
+      "target_bbox_mm": [
+        60,
+        60,
+        30
+      ],
+      "failure_mode": "Lofted hull() / difference() sealing the inner airway or creating zero-thickness faces",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          30.0,
+          60.0,
+          60.0
+        ],
+        "actual_sorted_bbox_mm": [
+          30.0,
+          60.0,
+          60.0
+        ],
+        "bbox_deltas_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 0.0,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v1/fan_40_to_60_duct.stl",
+          "exists": true,
+          "file_size_bytes": 409376,
+          "is_empty": false,
+          "vertex_count": 1244,
+          "face_count": 2504,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 24234.964,
+          "signed_volume_mm3": 24234.964,
+          "extents_mm": [
+            60.0,
+            60.0,
+            30.0
+          ],
+          "sorted_bbox_mm": [
+            30.0,
+            60.0,
+            60.0
+          ],
+          "bounds_min_mm": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            30.0,
+            30.0,
+            30.0
+          ],
+          "euler_number": -8,
+          "non_manifold_edge_count": 0
+        }
+      }
+    },
+    {
+      "task_id": "t5_din_rail_clip",
+      "part_id": "din_mount_plate",
+      "conversation_id": "v1-t5_din_rail_clip-20261222T034124Z-7cab61",
+      "mode": "v1",
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+      "duration_s": 46.977,
+      "error": null,
+      "trace_id": "a376292433a84bd9a746be9891de1af4",
+      "trace_ids": [
+        "a376292433a84bd9a746be9891de1af4"
+      ],
+      "llm_calls": 16,
+      "tool_calls": 16,
+      "compile_scad_calls": 8,
+      "inspect_mesh_calls": 8,
+      "tool_errors": 0,
+      "tool_timeouts": 0,
+      "tool_payload_chars": 106531,
+      "usage": {
+        "prompt_tokens": 604396,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 10355,
+        "total_tokens": 614751,
+        "estimated_cost_usd": 0.3874896
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 0,
+          "finish_reason": "tool_calls",
+          "duration_s": 18.667,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        },
+        {
+          "turn": 2,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "steps": 8,
+          "tool_calls": 8,
+          "tool_errors": 0,
+          "finish_reason": "tool_calls",
+          "duration_s": 28.228,
+          "assistant_excerpt": "[max_steps_per_turn=8 reached]"
+        }
+      ],
+      "tool_events": [
+        {
+          "turn": 1,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 530.59,
+          "payload_chars": 654,
+          "input_bytes": 4001,
+          "output_bytes": 654,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":515.4,\"stl_bytes\":28592,\"ope"
+        },
+        {
+          "turn": 1,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 32.0,
+          "payload_chars": 5782,
+          "input_bytes": 30,
+          "output_bytes": 5782,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":28592,\"is_empty\":false,\"vertex_count\":99,\"face_count\":194,\"is_watertight\":true,\"is_winding_consiste"
+        },
+        {
+          "turn": 1,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 620.19,
+          "payload_chars": 655,
+          "input_bytes": 3404,
+          "output_bytes": 655,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":606.73,\"stl_bytes\":94406,\"op"
+        },
+        {
+          "turn": 1,
+          "step": 4,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 40.49,
+          "payload_chars": 13444,
+          "input_bytes": 30,
+          "output_bytes": 13444,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":94406,\"is_empty\":false,\"vertex_count\":302,\"face_count\":616,\"is_watertight\":true,\"is_winding_consist"
+        },
+        {
+          "turn": 1,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 606.58,
+          "payload_chars": 655,
+          "input_bytes": 3550,
+          "output_bytes": 655,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":594.56,\"stl_bytes\":95332,\"op"
+        },
+        {
+          "turn": 1,
+          "step": 6,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 50.27,
+          "payload_chars": 13510,
+          "input_bytes": 30,
+          "output_bytes": 13510,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":95332,\"is_empty\":false,\"vertex_count\":306,\"face_count\":624,\"is_watertight\":true,\"is_winding_consist"
+        },
+        {
+          "turn": 1,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 586.7,
+          "payload_chars": 655,
+          "input_bytes": 2618,
+          "output_bytes": 655,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":575.15,\"stl_bytes\":94406,\"op"
+        },
+        {
+          "turn": 1,
+          "step": 8,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 41.33,
+          "payload_chars": 13434,
+          "input_bytes": 30,
+          "output_bytes": 13434,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":94406,\"is_empty\":false,\"vertex_count\":303,\"face_count\":618,\"is_watertight\":true,\"is_winding_consist"
+        },
+        {
+          "turn": 2,
+          "step": 1,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 756.55,
+          "payload_chars": 656,
+          "input_bytes": 3676,
+          "output_bytes": 656,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":740.59,\"stl_bytes\":101590,\"o"
+        },
+        {
+          "turn": 2,
+          "step": 2,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 55.27,
+          "payload_chars": 13826,
+          "input_bytes": 30,
+          "output_bytes": 13826,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":101590,\"is_empty\":false,\"vertex_count\":331,\"face_count\":674,\"is_watertight\":true,\"is_winding_consis"
+        },
+        {
+          "turn": 2,
+          "step": 3,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 772.0,
+          "payload_chars": 656,
+          "input_bytes": 3177,
+          "output_bytes": 656,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":761.09,\"stl_bytes\":100571,\"o"
+        },
+        {
+          "turn": 2,
+          "step": 4,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 42.04,
+          "payload_chars": 13764,
+          "input_bytes": 30,
+          "output_bytes": 13764,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":100571,\"is_empty\":false,\"vertex_count\":327,\"face_count\":666,\"is_watertight\":true,\"is_winding_consis"
+        },
+        {
+          "turn": 2,
+          "step": 5,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 772.2,
+          "payload_chars": 656,
+          "input_bytes": 3170,
+          "output_bytes": 656,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":760.81,\"stl_bytes\":100571,\"o"
+        },
+        {
+          "turn": 2,
+          "step": 6,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 44.91,
+          "payload_chars": 13765,
+          "input_bytes": 30,
+          "output_bytes": 13765,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":100571,\"is_empty\":false,\"vertex_count\":327,\"face_count\":666,\"is_watertight\":true,\"is_winding_consis"
+        },
+        {
+          "turn": 2,
+          "step": 7,
+          "tool": "compile_scad",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 770.99,
+          "payload_chars": 656,
+          "input_bytes": 3170,
+          "output_bytes": 656,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"status\":\"ok\",\"part_id\":\"din_mount_plate\",\"scad_path\":\"artifacts/v1/din_mount_plate.scad\",\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"compile_ms\":757.81,\"stl_bytes\":100571,\"o"
+        },
+        {
+          "turn": 2,
+          "step": 8,
+          "tool": "inspect_mesh",
+          "is_error": false,
+          "is_timeout": false,
+          "latency_ms": 48.71,
+          "payload_chars": 13763,
+          "input_bytes": 30,
+          "output_bytes": 13763,
+          "trace_id": "a376292433a84bd9a746be9891de1af4",
+          "excerpt": "{\"part_id\":\"din_mount_plate\",\"mode\":\"v1\",\"metrics\":{\"stl_path\":\"artifacts/v1/din_mount_plate.stl\",\"exists\":true,\"file_size_bytes\":100571,\"is_empty\":false,\"vertex_count\":327,\"face_count\":666,\"is_watertight\":true,\"is_winding_consis"
+        }
+      ],
+      "target_bbox_mm": [
+        48,
+        42,
+        14
+      ],
+      "failure_mode": "Disconnected latch geometry & verbose inspect_mesh vertex dumps snowballing tokens",
+      "grade": {
+        "passed": true,
+        "checks": {
+          "exists_non_empty": true,
+          "is_watertight": true,
+          "single_body": true,
+          "volume_gt_10mm3": true,
+          "bbox_within_tolerance": true
+        },
+        "tolerance_mm": 1.5,
+        "target_sorted_bbox_mm": [
+          14.0,
+          42.0,
+          48.0
+        ],
+        "actual_sorted_bbox_mm": [
+          15.5,
+          43.0,
+          48.0
+        ],
+        "bbox_deltas_mm": [
+          1.5,
+          1.0,
+          0.0
+        ],
+        "max_bbox_error_mm": 1.5,
+        "failure_reasons": [],
+        "metrics": {
+          "stl_path": "artifacts/v1/din_mount_plate.stl",
+          "exists": true,
+          "file_size_bytes": 100571,
+          "is_empty": false,
+          "vertex_count": 327,
+          "face_count": 666,
+          "is_watertight": true,
+          "is_winding_consistent": true,
+          "body_count": 1,
+          "volume_mm3": 7826.956,
+          "signed_volume_mm3": 7826.956,
+          "extents_mm": [
+            48.0,
+            43.0,
+            15.5
+          ],
+          "sorted_bbox_mm": [
+            15.5,
+            43.0,
+            48.0
+          ],
+          "bounds_min_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bounds_max_mm": [
+            48.0,
+            43.0,
+            15.5
+          ],
+          "euler_number": -6,
+          "non_manifold_edge_count": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[project]
+name = "cad-sentry-lab"
+version = "0.1.0"
+description = "Parametric 3D CAD MCP Agent benchmarked with Sentry Agent Tracing 3.x and Nebius Token Factory"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sentry-sdk>=3.1.0",
+    "mcp>=2.3.0",
+    "openai",
+    "trimesh",
+    "numpy",
+    "networkx",
+    "python-dotenv",
+    "httpx2",
+]
+
+[tool.uv]
+package = false

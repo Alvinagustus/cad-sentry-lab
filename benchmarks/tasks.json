@@ -1,0 +1,57 @@
+[
+  {
+    "id": "t1_l_bracket",
+    "part_id": "nema17_l_bracket",
+    "target_bbox_mm": [50, 50, 45],
+    "tolerance_mm": 1.5,
+    "failure_mode": "Coplanar difference() holes & gusset seams causing non-watertight meshes",
+    "turns": [
+      "Design a parametric NEMA 17 stepper motor L-bracket using part_id 'nema17_l_bracket'. The outer bounding box MUST be exactly 50 mm wide (X) by 50 mm deep (Y) by 45 mm tall (Z), resting flat on Z=0. Make both legs 4 mm thick: a horizontal base plate spanning X=[0,50], Y=[0,50], Z=[0,4] and a vertical faceplate spanning X=[0,50], Y=[0,4], Z=[0,45]. On the vertical faceplate centered at X=25, Z=23, cut a 23 mm pilot bore and 4x M3 clearance holes (d=3.4 mm) on a 31x31 mm square pitch. On the base plate, cut two slotted M4 mounting slots (width 4.5 mm, length 12 mm) symmetrically at X=10 and X=40 centered at Y=30. Compile it to STL.",
+      "Update 'nema17_l_bracket' to add two right-triangular reinforcing gusset ribs (thickness 4 mm) flush against the outer left and right edges (X=0..4 and X=46..50) connecting the inside of the vertical leg to the top of the base leg without exceeding the 50x50x45 mm bounding box. Ensure all holes remain open through the legs and the entire bracket is a single watertight solid."
+    ]
+  },
+  {
+    "id": "t2_pcb_enclosure",
+    "part_id": "esp32_case_bottom",
+    "target_bbox_mm": [76, 46, 22],
+    "tolerance_mm": 1.5,
+    "failure_mode": "Floating internal standoffs (body_count > 1) & wall-thickness regressions on Turn 2",
+    "turns": [
+      "Design the bottom shell of a compact ESP32 PCB enclosure using part_id 'esp32_case_bottom'. Outer bounding box must be exactly 76 mm (X) by 46 mm (Y) by 22 mm (Z), resting on Z=0 with an open top cavity. Use 3 mm perimeter walls and a 3 mm floor. Add a rectangular USB cutout (12 mm wide by 7 mm tall, centered on Y and centered at Z=9) all the way through the X=0 short wall. Inside the cavity, place four cylindrical PCB standoffs (OD 6 mm, height 6 mm above the floor, inner M2.5 blind pilot hole d=2.2 mm and depth 5 mm) positioned at a 58x30 mm rectangle centered in the shell. Compile it to STL.",
+      "Refine 'esp32_case_bottom' by adding 2 mm outer corner rounding within the exact 76x46x22 mm bounding box and increasing the perimeter wall stiffness with 2 mm wide internal vertical ribs between the corners and the floor. Also widen the USB cutout to 14 mm x 8 mm while keeping all four standoffs solidly fused to the floor as one watertight manifold body."
+    ]
+  },
+  {
+    "id": "t3_cable_comb",
+    "part_id": "desk_cable_clip",
+    "target_bbox_mm": [80, 28, 20],
+    "tolerance_mm": 1.5,
+    "failure_mode": "$fn=128 + minkowski() triggering 30-60s CGAL CPU stalls in openscad.compile",
+    "turns": [
+      "Design a smooth, ergonomic 5-slot desk cable organizer comb using part_id 'desk_cable_clip'. Overall outer bounding box must be exactly 80 mm (X) by 28 mm (Y) by 20 mm (Z), resting flat on Z=0. Build a rounded C-channel clip body with 5 top-entry cable slots along the X axis (each slot opening ~5.5 mm widening to a ~7.5 mm circular cable pocket, spaced evenly across the 80 mm width) and rounded outer edges for cable jacket protection. Use smooth curvature so the slots look clean when 3D printed. Compile it to STL.",
+      "Refine 'desk_cable_clip' so the outer edges are even smoother and add two recessed countersunk M4 screw holes (through-hole d=4.4 mm, recess d=8.5 mm, depth 2.5 mm) near the left and right ends on the flat underside base, plus a small lead-in chamfer at the top of each slot. Preserve the exact 80x28x20 mm outer bounding box and verify fast watertight compilation."
+    ]
+  },
+  {
+    "id": "t4_fan_adapter",
+    "part_id": "fan_40_to_60_duct",
+    "target_bbox_mm": [60, 60, 30],
+    "tolerance_mm": 1.5,
+    "failure_mode": "Lofted hull() / difference() sealing the inner airway or creating zero-thickness faces",
+    "turns": [
+      "Design a 60 mm to 40 mm axial cooling fan transition adapter duct using part_id 'fan_40_to_60_duct'. Overall outer bounding box must be exactly 60 mm (X) by 60 mm (Y) by 30 mm (Z), resting flat on Z=0. The bottom flange (Z=0..5 mm) is a 60x60 mm rounded square with a 56 mm circular center airway and 4x M4 corner mount holes (d=4.4 mm) on a 50x50 mm pitch. The top flange (Z=25..30 mm) is a centered 40x40 mm rounded square with a 37 mm circular airway and 4x M3 mount holes (d=3.4 mm) on a 32x32 mm pitch. Connect them with a smooth tapered hollow loft maintaining at least 2.5 mm wall thickness. Compile it to STL.",
+      "Update 'fan_40_to_60_duct' to ensure the inner airway forms a completely unobstructed, continuous open cone/loft from the 56 mm bottom opening to the 37 mm top opening, thicken the flange edges slightly for strength, and keep the outer bounding box strictly 60x60x30 mm as a single watertight solid."
+    ]
+  },
+  {
+    "id": "t5_din_rail_clip",
+    "part_id": "din_mount_plate",
+    "target_bbox_mm": [48, 42, 14],
+    "tolerance_mm": 1.5,
+    "failure_mode": "Disconnected latch geometry & verbose inspect_mesh vertex dumps snowballing tokens",
+    "turns": [
+      "Design a 35 mm top-hat DIN rail mounting plate clip using part_id 'din_mount_plate'. Overall outer bounding box must be exactly 48 mm (X) by 42 mm (Y) by 14 mm (Z), resting flat on Z=0. Build a flat mounting face plate spanning 48x42 mm with thickness 4 mm (Z=0..4 mm) featuring four M3 device mounting holes (d=3.4 mm) on a 36x28 mm grid. On the back side (Z=4..14 mm), add a rigid upper DIN rail hook and an opposing lower spring-loaded retention latch jaw sized to snap onto a 35 mm wide top-hat DIN rail (inner jaw span ~35.2 mm along Y, lip clearance ~1.4 mm). Compile it to STL.",
+      "Refine 'din_mount_plate' by adding a release pry tab slot on the lower latch arm, stiffening the upper fixed hook with a wider root shoulder, and confirming the hook, spring arm, and backplate form a single watertight body with exact 48x42x14 mm bounding box and all four M3 holes fully open."
+    ]
+  }
+]
