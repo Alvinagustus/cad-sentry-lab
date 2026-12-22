@@ -13,7 +13,7 @@ It runs 5 deterministic two-turn mechanical CAD benchmarks across **four real re
 > **[Launch the Live 4-Pane V1 / V2 / V3 / V4 Three.js STL Viewer →](https://alvinagustus.github.io/cad-sentry-lab/)**
 > Compare every generated `.stl` mesh side-by-side with synchronized orbiting, wireframe & bounding-box overlays, and live `eval_report.json` metrics (`duration`, `cache %`, `trace_id`).
 
-![3D STL Viewer comparing V1, V2 broken 3-body mesh, and V3 watertight mesh on t5_din_rail_clip](docs/images/viewer-3d-t5-din-rail-clip.png)
+![Live 4-pane 3D STL Viewer comparing V1, V2, V3 collapsed faceplate, and V4 restored faceplate on t1_l_bracket](docs/images/viewer-4pane-t1-l-bracket.png)
 
 ---
 
@@ -161,15 +161,25 @@ Graded deterministically by [`eval/verify_stl.py`](./eval/verify_stl.py): `is_wa
 | :---: | :---: |
 | ![Sentry AI Agents Overview](docs/images/sentry-overview.png) | ![Sentry AI Agents Models USD cost and cache_read](docs/images/sentry-models-cost.png) |
 
-| AI Agents → Tools (V2 Masked vs V3 Unmasked) | 3D Viewer (`t3_cable_comb`: V2 Missing vs V3 Recovered) |
+| AI Agents → Tools (V2 Masked vs V3 Unmasked) | Live 4-Pane Viewer (`t3_cable_comb`: V2 Empty vs V3/V4 Pass) |
 | :---: | :---: |
-| ![Sentry AI Agents Tools V2 vs V3 errors](docs/images/sentry-v2-vs-v3-error.png) | ![3D Viewer t3_cable_comb V1 vs V2 vs V3](docs/images/viewer-3d-t3-cable-comb.png) |
+| ![Sentry AI Agents Tools V2 vs V3 errors](docs/images/sentry-v2-vs-v3-error.png) | ![4-Pane 3D Viewer t3_cable_comb V1 to V4](docs/images/viewer-4pane-t3-cable-comb.png) |
 
 ### Conversations Replay: V2 Blind Loop (`45 B` Masked) vs V3 Self-Repair (`362 B` Unmasked)
 
 | V2 (`v2-t5_din_rail_clip`: 16 Blind Retries) | V3 (`v3-t5_din_rail_clip`: 2 Unmasked Errors → Fixed) |
 | :---: | :---: |
 | ![Sentry Conversations V2 masked error loop](docs/images/sentry-conversations-v2-masked.png) | ![Sentry Conversations V3 unmasked self-repair](docs/images/sentry-conversations.png) |
+
+### V4 (`cad-agent@v4-optimized`) Sentry Evidence & 4-Pane Mesh Proof
+
+| AI Agents → Overview (`v4-optimized`, 5 Parallel Traces) | Conversations Timeline (`t1_l_bracket` Circuit Breaker) |
+| :---: | :---: |
+| ![Sentry AI Agents Overview V4](docs/images/sentry-v4-overview.png) | ![Sentry Conversations V4 duplicate circuit breaker on t1_l_bracket](docs/images/sentry-v4-circuit-breaker-t1.png) |
+
+| Conversations Transcript (`t4_fan_adapter` BBox Self-Repair) | Live 4-Pane Viewer (`t5_din_rail_clip`: V2 3-Body vs V3/V4 Solid) |
+| :---: | :---: |
+| ![Sentry Conversations V4 inline bbox self-repair on t4_fan_adapter](docs/images/sentry-v4-bbox-self-repair-t4.png) | ![4-Pane 3D Viewer t5_din_rail_clip V1 to V4](docs/images/viewer-4pane-t5-din-rail-clip.png) |
 
 ---
 
