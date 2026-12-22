@@ -137,6 +137,45 @@ Graded deterministically by [`eval/verify_stl.py`](./eval/verify_stl.py): `is_wa
 
 ---
 
+## What the Traces Revealed Beyond Cost
+
+- **Latency (`+13.5%`, `125.15s` → `141.99s`) & Output Tokens (`+43.7%`, `24,360` → `35,017`):**
+  V3 spent more wall-clock time and output tokens than V1 despite cutting total tokens by **70.4%** and cost by **82.5%**. The trace breakdown shows why: two tasks drove most of V3's runtime — `t1_l_bracket` (`16` tool calls, `42.3s`) and `t4_fan_adapter` (`10` tool calls, `50.3s`, including `7` consecutive unmasked CSG retries before self-repairing on step 8). This highlights a real engineering trade-off: V1's blind `200 OK` returns fast without checking geometry, whereas V3's inline verification trades extra retry latency for **5/5 watertight single-body meshes**.
+- **The `max_steps_per_turn=8` Loop & Organic V3 `t1_l_bracket` Geometry Bug:**
+  In V3, `t1_l_bracket` hit `max_steps_per_turn=8` on **both** Turn 1 and Turn 2 with `0` tool errors, repeating identical payloads (`$0.0542`, **39.4%** of V3 total spend). Inspecting [`artifacts/v3/nema17_l_bracket.scad`](./artifacts/v3/nema17_l_bracket.scad) (`L29-31`, `L40-48`) reveals a 100% organic OpenSCAD geometry bug: `rounded_rect(bracket_w, plate_t, corner_r)` runs `offset(r=3) offset(r=-3)` on a `4 mm` thick plate (`plate_t = 4`, where `2 * r = 6 > 4`), collapsing the entire `45 mm` vertical faceplate into empty 2D geometry while the unrotated triangular gussets fuse cleanly onto the base plate — producing a **100% watertight, single-body, 0-tool-error `7.5 mm` flat pancake** (`7.5 × 50 × 66 mm` vs target `45 × 50 × 50 mm`). This proves that *topology validation ≠ semantic dimensional correctness*.
+- **Controlled Baseline & Limitations Note:**
+  To make the benchmark reproducible and transparent, V1's dynamic UTC/nonce header ([`agent/prompts.py`](./agent/prompts.py)) and 400-vertex `inspect_mesh` dump ([`eval/verify_stl.py`](./eval/verify_stl.py)) are an intentional **controlled anti-pattern baseline** mirroring real production cache-busting and verbose tool payloads. By contrast, the V2 → V3 `mcp==2.4.0` `ValueError` error-masking regression and the V3 `t1_l_bracket` faceplate collapse are **100% organic findings** discovered through Sentry traces. All results reflect `n=5` two-turn tasks (1 sequential run per release at `temperature=0.2`).
+
+---
+
+## Sentry Conversations & Screenshots
+
+Every benchmark task calls `sentry_sdk.ai.set_conversation_id(f"{mode}-{task_id}-{run_tag}")` inside an isolated `sentry_sdk.isolation_scope()` + `sentry_sdk.new_trace()`, grouping Turn 1 (initial CAD generation) and Turn 2 (parametric refinement) into a single replayable session in **Sentry → AI Agents → Conversations**.
+
+See [`docs/images/README.md`](./docs/images/README.md) for the exact capture checklist matching these slots:
+
+| View | Artifact Slot |
+| :--- | :--- |
+| **AI Agents → Models (USD Cost & Cache Hit)** | ![Sentry Models USD cost and cache_read growth](docs/images/sentry-models-cost.png) |
+| **AI Agents → Tools (V2 Masked vs V3 Unmasked Errors)** | ![Sentry Tools V2 masked vs V3 unmasked errors](docs/images/sentry-v2-vs-v3-error.png) |
+| **Distributed Waterfall (Client → MCP → OpenSCAD → trimesh)** | ![Sentry distributed trace waterfall](docs/images/sentry-distributed-waterfall.png) |
+| **AI Agents → Conversations (2-Turn Self-Repair Replay)** | ![Sentry Conversations 2-turn replay](docs/images/sentry-conversations.png) |
+| **3-Pane Three.js STL Comparison (V1 vs V2 vs V3)** | ![3-pane V1 vs V2 vs V3 STL viewer](docs/images/viewer-3pane-comparison.gif) |
+
+---
+
+## Judge Quick Verify (No API Keys Needed)
+
+Inspect the live 3-pane 3D viewer directly at **[https://alvinagustus.github.io/cad-sentry-lab/](https://alvinagustus.github.io/cad-sentry-lab/)**, or verify the committed `.stl` meshes and telemetry tests locally with zero Nebius or Sentry credentials:
+
+```bash
+uv sync
+uv run pytest
+uv run python eval/verify_stl.py artifacts/v3/din_mount_plate.stl --target-bbox 48 42 14
+```
+
+---
+
 ## Repository Structure
 
 ```text
@@ -151,6 +190,8 @@ cad-sentry-lab/
 ├── eval/
 │   ├── verify_stl.py           # Standalone trimesh ground-truth grader (with Union-Find fallback)
 │   └── run_suite.py            # Sequential benchmark runner -> artifacts/<mode>/eval_report.json
+├── tests/test_telemetry.py     # Offline pytest suite (cost hook, pruning, artifact integrity)
+├── docs/images/README.md       # Screenshot capture checklist for Sentry & 3D viewer evidence
 ├── artifacts/{v1,v2,v3}/       # Preserved .scad, .stl meshes, and eval_report.json per release
 ├── pyproject.toml & uv.lock    # Python 3.12+ dependencies managed by uv
 └── .env.example                # Environment template (never commit .env)

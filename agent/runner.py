@@ -140,6 +140,18 @@ def _as_nonneg_int(val: Any) -> int:
         return 0
 
 
+def require_env(*keys: str) -> dict[str, str]:
+    """Return non-empty env vars or raise a clear RuntimeError pointing to .env.example."""
+    missing = [k for k in keys if not (os.getenv(k) or "").strip()]
+    if missing:
+        joined = ", ".join(missing)
+        raise RuntimeError(
+            f"Missing required environment variable(s): {joined}. "
+            "Copy .env.example to .env and fill in the required keys before running."
+        )
+    return {k: os.environ[k].strip() for k in keys}
+
+
 def attach_nebius_costs(span: dict[str, Any], hint: dict[str, Any]) -> dict[str, Any]:
     """before_send_span hook: attach USD gen_ai.cost.* attributes for Nebius models."""
     del hint
@@ -170,13 +182,13 @@ def attach_nebius_costs(span: dict[str, Any], hint: dict[str, Any]) -> dict[str,
     )
 
     attrs["gen_ai.cost.cache_read.input_tokens"] = round(cost_cache_read, 8)
-    attrs["gen_ai.cost.input_tokens"] = round(cost_input, 8)
+    attrs["gen_ai.cost.input_tokens"] = round(cost_input + cost_cache_read, 8)
     attrs["gen_ai.cost.output_tokens"] = round(cost_output, 8)
     attrs["gen_ai.cost.total_tokens"] = round(cost_total, 8)
     span["attributes"] = attrs
 
     TELEMETRY_TRACKER.gen_ai_cost_spans += 1
-    TELEMETRY_TRACKER.total_input_cost_usd += cost_input
+    TELEMETRY_TRACKER.total_input_cost_usd += cost_input + cost_cache_read
     TELEMETRY_TRACKER.total_cache_read_cost_usd += cost_cache_read
     TELEMETRY_TRACKER.total_output_cost_usd += cost_output
     TELEMETRY_TRACKER.total_usd_cost += cost_total
@@ -302,6 +314,7 @@ async def _execute_tool_call(
             "gen_ai.operation.name": "execute_tool",
             "gen_ai.tool.name": t_name,
             "gen_ai.tool.input": tool_input_json,
+            "gen_ai.tool.call.arguments": tool_input_json,
             "gen_ai.conversation.id": conversation_id,
             "cad.task_id": task_id,
             "cad.part_id": part_id,
@@ -321,6 +334,7 @@ async def _execute_tool_call(
         is_timeout = "timed out" in result_text.lower()
 
         tool_span.set_attribute("gen_ai.tool.output", tool_output_json)
+        tool_span.set_attribute("gen_ai.tool.call.result", tool_output_json)
         tool_span.set_attribute("mcp.tool.result.is_error", is_error)
         tool_span.set_attribute("cad.tool_payload_chars", payload_chars)
         tool_span.set_attribute("cad.tool_latency_ms", tool_ms)
@@ -504,9 +518,10 @@ async def run_task(
     part_id = task["part_id"]
     conversation_id = f"{mode}-{task_id}-{run_tag}"
 
+    env = require_env("LLM_BASE_URL", "LLM_API_KEY")
     client = AsyncOpenAI(
-        base_url=os.environ["LLM_BASE_URL"],
-        api_key=os.environ["LLM_API_KEY"],
+        base_url=env["LLM_BASE_URL"],
+        api_key=env["LLM_API_KEY"],
     )
 
     task_start = time.perf_counter()
@@ -529,6 +544,7 @@ async def run_task(
     try:
         with sentry_sdk.isolation_scope() as iso_scope:
             sentry_sdk.new_trace()
+            iso_scope.set_user({"id": "benchmark-runner", "username": f"cad-agent-{mode}"})
             iso_scope.set_conversation_id(conversation_id)
             with sentry_sdk.new_scope():
                 set_conversation_id(conversation_id)

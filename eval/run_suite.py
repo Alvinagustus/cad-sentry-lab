@@ -22,7 +22,7 @@ load_dotenv()
 
 import sentry_sdk
 
-from agent.runner import TELEMETRY_TRACKER, init_agent_sentry, run_task
+from agent.runner import TELEMETRY_TRACKER, init_agent_sentry, require_env, run_task
 from eval.verify_stl import grade_stl
 
 
@@ -135,7 +135,8 @@ async def _async_main(args: argparse.Namespace) -> None:
     default_release = default_releases[mode]
     release = os.getenv("SENTRY_RELEASE", default_release).strip()
     mcp_url = (args.mcp_url or os.getenv("MCP_URL", "http://127.0.0.1:8000/mcp")).strip()
-    model_id = os.environ["MODEL_ID"].strip()
+    env = require_env("MODEL_ID", "LLM_BASE_URL", "LLM_API_KEY")
+    model_id = env["MODEL_ID"]
     artifacts_dir = Path(args.artifacts_dir or os.getenv("ARTIFACTS_DIR", str(REPO_ROOT / "artifacts"))).resolve()
     tasks_path = Path(args.tasks_file).resolve()
 
